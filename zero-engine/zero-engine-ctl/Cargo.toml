@@ -1,0 +1,15 @@
+[package]
+name = "zero-engine-ctl"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "On-demand supervisor for the local zero-engine llama.cpp server"
+
+[[bin]]
+name = "zero-engine-ctl"
+path = "src/main.rs"
+
+[dependencies]
+gguf-inspect = { path = "../gguf-inspect" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

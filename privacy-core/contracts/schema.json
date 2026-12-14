@@ -1,0 +1,923 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zeonencryption.local/contracts/schema.json",
+  "title": "ZEONP v1 contract schemas and constants",
+  "description": "Mirror of contracts/interface.md. Binary layouts (frames, ZTENSOR1, vault file, handshake payloads) are defined in interface.md sections 4-7; this file defines the JSON payloads and the machine-readable constant tables. If the two disagree, interface.md wins and schema.json is in erratum.",
+  "version": 3,
+  "constants": {
+    "frame_magic_hex": "5a454f4e",
+    "tensor_magic_hex": "5a54454e",
+    "vault_magic_hex": "5a564c54",
+    "proto_ver": 1,
+    "suite_id": 1,
+    "HEADER_LEN": 64,
+    "TAG_LEN": 16,
+    "MAX_FRAME_LEN": 1048672,
+    "MAX_PLAIN_BUCKET": 1048576,
+    "MIN_PLAIN_BUCKET": 256,
+    "LEN_PREFIX_LEN": 4,
+    "MAX_REAL_PER_FRAME": 1048572,
+    "FRAG_HEADER_LEN": 24,
+    "MAX_HS_PAYLOAD": 1048608,
+    "REKEY_FRAME_LIMIT": 1000000,
+    "SHAPED_BUCKET_LEN": 65536,
+    "SHAPED_WIRE_LEN": 65632,
+    "SHAPED_REAL_CAP": 65532,
+    "DEFAULT_SHAPING_TICK_MS": 50,
+    "HAYSTACK_MIN_TRAJECTORIES": 8,
+    "HAYSTACK_MAX_TRAJECTORIES": 32,
+    "MAX_TENSOR_BYTES_CLIENT": 67108864,
+    "MAX_TENSOR_BYTES_WORKER": 1073741824,
+    "MAX_TENSOR_BYTES_DEFAULT_JOB": 1073741824,
+    "ZTENSOR_HEADER_LEN": 96,
+    "VAULT_FILE_LEN": 120,
+    "HELLO_CLIENT_PAYLOAD_LEN": 23320,
+    "HELLO_SERVER_PAYLOAD_LEN": 57879,
+    "MLKEM1024_PUBLIC_KEY_LEN": 1568,
+    "MLKEM1024_CIPHERTEXT_LEN": 1568,
+    "MLKEM1024_SECRET_KEY_LEN": 3168,
+    "MLKEM1024_SHARED_SECRET_LEN": 32,
+    "MLDSA87_PUBLIC_KEY_LEN": 2592,
+    "MLDSA87_SIGNATURE_LEN": 4627,
+    "MLDSA87_SECRET_KEY_LEN": 4896,
+    "MLDSA87_SEED_LEN": 32,
+    "X25519_KEY_LEN": 32,
+    "FIELD_P": "2^64-59",
+    "modes": {
+      "A": 0,
+      "B": 1,
+      "C": 2,
+      "HAYSTACK": 3,
+      "MODE_B3": 4,
+      "NONE": 255
+    },
+    "dirs": {
+      "C_TO_W": 0,
+      "W_TO_C": 1,
+      "S0_TO_S1": 2,
+      "S1_TO_S0": 3
+    },
+    "frame_flags": {
+      "PADDED": 1,
+      "CHAFF": 2,
+      "FRAGMENTED": 4,
+      "HANDSHAKE_PLAIN": 8
+    },
+    "msg_types": {
+      "HELLO_CLIENT": 0,
+      "HELLO_SERVER": 1,
+      "FINISHED_CLIENT": 2,
+      "FINISHED_SERVER": 3,
+      "JOB_MANIFEST": 16,
+      "MANIFEST_ACK": 17,
+      "TENSOR_CONDITION": 18,
+      "TENSOR_INPUT": 19,
+      "TENSOR_NOISE": 20,
+      "STEP_COMMIT": 32,
+      "TENSOR_LATENT": 33,
+      "ATTESTATION_CHUNK": 48,
+      "SHARE_OFFER": 49,
+      "SHARE_TENSOR": 64,
+      "MPC_OPENING": 65,
+      "MPC_STEP_DONE": 66,
+      "RESULT_LATENT": 80,
+      "RESULT_DONE": 81,
+      "KEY_RELEASE": 96,
+      "ERROR": 126,
+      "CLOSE": 127,
+      "CHAFF": 255,
+      "COOKIE_REQUEST": 4,
+      "COOKIE_REPLY": 5,
+      "HAYSTACK_BATCH": 50,
+      "HAYSTACK_RESULT": 82,
+      "MODEB3_PEER_ROUND": 67
+    },
+    "tensor_flags": {
+      "CONTINUOUS": 1,
+      "SHARE": 2,
+      "NO_CONVERT": 4
+    },
+    "dtypes": {
+      "INVALID": 0,
+      "F16": 1,
+      "BF16": 2,
+      "F32": 3,
+      "I64": 4,
+      "I32": 5,
+      "U8": 6,
+      "BOOL": 7
+    },
+    "dtype_elem_bytes": {
+      "F16": 2,
+      "BF16": 2,
+      "F32": 4,
+      "I64": 8,
+      "I32": 4,
+      "U8": 1,
+      "BOOL": 1
+    },
+    "hpke_suite": {
+      "kem_id": 32,
+      "kem_name": "DHKEM(X25519,HKDF-SHA256)",
+      "kdf_id": 3,
+      "kdf_name": "HKDF-SHA512",
+      "aead_id": 3,
+      "aead_name": "ChaCha20Poly1305"
+    },
+    "argon2id_profiles": {
+      "A": {
+        "m_kib": 1048576,
+        "t": 1,
+        "p": 4,
+        "salt_len": 16,
+        "tag_len": 32,
+        "version": 19
+      },
+      "B": {
+        "m_kib": 65536,
+        "t": 3,
+        "p": 4,
+        "salt_len": 16,
+        "tag_len": 32,
+        "version": 19
+      }
+    },
+    "error_codes": {
+      "OK": 0,
+      "BAD_MAGIC": 4097,
+      "BAD_VERSION": 4098,
+      "FRAME_TOO_LARGE": 4099,
+      "FRAME_TRUNCATED": 4100,
+      "BAD_HEADER_CRC": 4101,
+      "SEQ_MISMATCH": 4102,
+      "EPOCH_SKIP": 4103,
+      "AEAD_AUTH_FAIL": 4104,
+      "BAD_PADDING_LEN": 4105,
+      "UNKNOWN_MSG_TYPE": 4106,
+      "WRONG_DIRECTION": 4107,
+      "HANDSHAKE_STATE": 4108,
+      "X25519_BAD_POINT": 4109,
+      "MLKEM_FAIL": 4110,
+      "MLDSA_VERIFY_FAIL": 4111,
+      "TRANSCRIPT_MISMATCH": 4112,
+      "PIN_MISMATCH": 4113,
+      "ATTESTATION_REJECT": 4114,
+      "MANIFEST_INVALID": 4115,
+      "TENSOR_HEADER_INVALID": 4116,
+      "TENSOR_HASH_MISMATCH": 4117,
+      "TENSOR_TOO_LARGE": 4118,
+      "FRAG_INVALID": 4119,
+      "VAULT_PARAMS_INVALID": 4120,
+      "VAULT_UNWRAP_FAIL": 4121,
+      "PROVIDER_ERROR": 8193,
+      "PROVIDER_TIMEOUT": 8194,
+      "MODE_NOT_ALLOWED": 12289,
+      "PROVIDER_NOT_INDEPENDENT": 12290,
+      "INTERNAL": 32767,
+      "WEAK_PASSPHRASE": 4122,
+      "COOKIE_INVALID": 4123,
+      "SLH_VERIFY_FAIL": 4124,
+      "HPKE_FAIL": 4125,
+      "SPDZ_MAC_FAIL": 4126,
+      "HAYSTACK_INVALID": 4127
+    },
+    "DUAL_TAG_LEN": 32,
+    "FRODOKEM1344SHAKE_PUBLIC_KEY_LEN": 21520,
+    "FRODOKEM1344SHAKE_CIPHERTEXT_LEN": 21632,
+    "FRODOKEM1344SHAKE_SECRET_KEY_LEN": 43088,
+    "FRODOKEM1344SHAKE_SHARED_SECRET_LEN": 32,
+    "SLHDSA_SHAKE256S_PUBLIC_KEY_LEN": 64,
+    "SLHDSA_SHAKE256S_SIGNATURE_LEN": 29792,
+    "SLHDSA_SHAKE256S_SECRET_KEY_LEN": 128,
+    "VAULT_FILE_LEN_V1": 96,
+    "aead_cascade": "XChaCha20-Poly1305 (inner) -> AES-256-GCM-SIV (outer)",
+    "transcript_hash": "dual SHA-512 + BLAKE3 over length-prefixed fields"
+  },
+  "$defs": {
+    "Hex16": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "Bytes32Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "JobIdHex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "Sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Sha512Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{128}$"
+    },
+    "ProviderManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider_id",
+        "operator_id",
+        "parent_id",
+        "jurisdiction",
+        "hypervisor_operator"
+      ],
+      "properties": {
+        "provider_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operator_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "jurisdiction": {
+          "type": "string"
+        },
+        "hypervisor_operator": {
+          "type": "string"
+        }
+      }
+    },
+    "PeerConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "peer_id",
+        "role",
+        "x25519_static_pk",
+        "mldsa87_pk",
+        "provider_manifest_sha512",
+        "tee_policy_sha512",
+        "allowed_modes",
+        "slh_dsa_pk"
+      ],
+      "properties": {
+        "peer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "client",
+            "worker",
+            "server0",
+            "server1"
+          ]
+        },
+        "x25519_static_pk": {
+          "$ref": "#/$defs/Bytes32Hex"
+        },
+        "mldsa87_pk": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{5184}$"
+        },
+        "provider_manifest_sha512": {
+          "$ref": "#/$defs/Sha512Hex"
+        },
+        "tee_policy_sha512": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Sha512Hex"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "allowed_modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "HAYSTACK",
+              "MODE_B3"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "slh_dsa_pk": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{128}$"
+        }
+      }
+    },
+    "TeePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "cpu_measurements",
+        "gpu_measurements",
+        "min_svn",
+        "collateral_max_age_days"
+      ],
+      "properties": {
+        "format": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "cpu_measurements": {
+          "type": "object",
+          "description": "TDX: MRTD/RTMR[0..3] hex; SNP: MEASUREMENT hex plus policy constraints. Section 3 generates these; ZEONP only compares."
+        },
+        "gpu_measurements": {
+          "type": "object",
+          "description": "Pinned NVIDIA firmware/driver/RIM measurement identifiers."
+        },
+        "min_svn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "collateral_max_age_days": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 30
+        }
+      }
+    },
+    "TensorRole": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "dtype",
+        "shape",
+        "data_sha256"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "condition",
+            "noise",
+            "latent",
+            "share0",
+            "share1",
+            "extra"
+          ]
+        },
+        "dtype": {
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "shape": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "maxItems": 4
+        },
+        "data_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        }
+      }
+    },
+    "JobManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "job_id",
+        "mode",
+        "suite",
+        "image",
+        "steps",
+        "step_t_bits",
+        "sampler",
+        "providers",
+        "tee_policy_sha512",
+        "tensor_roles",
+        "seed_commitment_sha256",
+        "max_tensor_bytes_client",
+        "max_tensor_bytes_worker"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "ZEONP1/1"
+        },
+        "job_id": {
+          "$ref": "#/$defs/JobIdHex"
+        },
+        "mode": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "HAYSTACK",
+            "MODE_B3"
+          ]
+        },
+        "suite": {
+          "const": 1
+        },
+        "image": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 256,
+              "maximum": 2048,
+              "multipleOf": 32
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 256,
+              "maximum": 2048,
+              "multipleOf": 32
+            }
+          }
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "step_t_bits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Hex16"
+          },
+          "minItems": 2,
+          "maxItems": 65,
+          "description": "ZEONP t as f64 bit patterns, strictly decreasing 3ff0000000000000 (1.0) .. 0000000000000000 (0.0); length = steps+1."
+        },
+        "sampler": {
+          "const": "euler"
+        },
+        "providers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "client_id",
+            "worker_id",
+            "worker2_id",
+            "operator_hashes"
+          ],
+          "properties": {
+            "client_id": {
+              "type": "string"
+            },
+            "worker_id": {
+              "type": "string"
+            },
+            "worker2_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "operator_hashes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Sha512Hex"
+              }
+            }
+          }
+        },
+        "tee_policy_sha512": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Sha512Hex"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tensor_roles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TensorRole"
+          },
+          "minItems": 1
+        },
+        "seed_commitment_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        },
+        "max_tensor_bytes_client": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 67108864
+        },
+        "max_tensor_bytes_worker": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1073741824
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "B"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "providers": {
+                "properties": {
+                  "worker2_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "worker2_id"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "C"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "tee_policy_sha512": {
+                "$ref": "#/$defs/Sha512Hex"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "FinishedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "role",
+        "transcript_sha512",
+        "sig",
+        "sig_slh"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "role": {
+          "enum": [
+            "client",
+            "worker",
+            "server0",
+            "server1"
+          ]
+        },
+        "transcript_sha512": {
+          "$ref": "#/$defs/Sha512Hex"
+        },
+        "sig": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{9254}$"
+        },
+        "sig_slh": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{59584}$"
+        }
+      }
+    },
+    "ManifestAck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest_sha512",
+        "accepted",
+        "error_code"
+      ],
+      "properties": {
+        "manifest_sha512": {
+          "$ref": "#/$defs/Sha512Hex"
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "error_code": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "StepCommit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seg_index",
+        "t_end_bits",
+        "latent_sha256",
+        "steps_done"
+      ],
+      "properties": {
+        "seg_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "t_end_bits": {
+          "$ref": "#/$defs/Hex16"
+        },
+        "latent_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        },
+        "steps_done": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "ResultDone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest_sha512",
+        "result_sha256",
+        "steps",
+        "t_final_bits",
+        "sig"
+      ],
+      "properties": {
+        "manifest_sha512": {
+          "$ref": "#/$defs/Sha512Hex"
+        },
+        "result_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "t_final_bits": {
+          "$ref": "#/$defs/Hex16"
+        },
+        "sig": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{9254}$"
+        }
+      }
+    },
+    "ErrorPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "msg"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "msg": {
+          "type": "string",
+          "maxLength": 256
+        }
+      }
+    },
+    "ShareOffer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "share_index",
+        "role",
+        "ztensor_sha256"
+      ],
+      "properties": {
+        "share_index": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "role": {
+          "type": "string"
+        },
+        "ztensor_sha256": {
+          "$ref": "#/$defs/Sha256Hex"
+        }
+      }
+    },
+    "KeyRelease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hpke_enc_b64",
+        "hpke_ct_b64"
+      ],
+      "properties": {
+        "hpke_enc_b64": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hpke_ct_b64": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "Modality": {
+      "enum": [
+        "text",
+        "audio",
+        "image",
+        "video"
+      ]
+    },
+    "HaystackBatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n_trajectories",
+        "shape",
+        "dtype"
+      ],
+      "properties": {
+        "n_trajectories": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 32
+        },
+        "shape": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 4
+        },
+        "dtype": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "ModeB3BundleHeader": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "batch",
+        "d_model",
+        "d_ff",
+        "blocks",
+        "triple_count"
+      ],
+      "properties": {
+        "batch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "d_model": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "d_ff": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "blocks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "triple_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "ModeB3ResponseHeader": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "batch",
+        "d_model"
+      ],
+      "properties": {
+        "batch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "d_model": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "IdentityKeyEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alg",
+        "key_id",
+        "nonce_b64",
+        "ct_b64"
+      ],
+      "properties": {
+        "alg": {
+          "enum": [
+            "x25519-static-seed",
+            "mldsa87-seed",
+            "mlkem1024-ephemeral-seed",
+            "slh-dsa-shake256s-secret"
+          ]
+        },
+        "key_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nonce_b64": {
+          "type": "string"
+        },
+        "ct_b64": {
+          "type": "string",
+          "description": "ChaCha20-Poly1305 ciphertext+tag under HKDF-derived entry key (interface.md 7.4)."
+        }
+      }
+    },
+    "VaultParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Field-level mirror of the 96-byte binary vault header (interface.md 7.4) for tooling/tests. The file itself is binary, not JSON.",
+      "required": [
+        "version",
+        "profile",
+        "argon2_version",
+        "tag_len",
+        "m_kib",
+        "t",
+        "p",
+        "salt_len",
+        "file_len"
+      ],
+      "properties": {
+        "version": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "profile": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "argon2_version": {
+          "const": 19
+        },
+        "tag_len": {
+          "const": 32
+        },
+        "m_kib": {
+          "type": "integer",
+          "minimum": 65536
+        },
+        "t": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "p": {
+          "const": 4
+        },
+        "salt_len": {
+          "const": 16
+        },
+        "file_len": {
+          "const": 120
+        }
+      }
+    }
+  }
+}

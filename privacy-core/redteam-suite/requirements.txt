@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 ZeonEncryption contributors
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Test-only dependencies for redteam-suite. The client, worker, and
+# crypto-core packages are imported from their sibling source trees by
+# conftest.py path setup, so they are not listed here.
+pytest>=8

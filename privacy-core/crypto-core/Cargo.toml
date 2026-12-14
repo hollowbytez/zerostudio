@@ -1,0 +1,46 @@
+[package]
+name = "zeon-crypto"
+version = "0.2.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "ZEONP1 post-quantum hybrid transport core: X25519 + ML-KEM-1024 + FrodoKEM-1344-SHAKE, ML-DSA-87 + SLH-DSA-SHAKE-256s, Dual-AEAD cascade, Argon2id vault"
+
+[lib]
+name = "zeon_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ml-kem = { version = "0.3", features = ["getrandom", "zeroize"] }
+ml-dsa = { version = "0.1", features = ["zeroize"] }
+oqs = { version = "0.11", default-features = false, features = ["vendored", "std", "ml_kem", "frodokem", "sphincs", "ml_dsa"] }
+blake3 = "1"
+x25519-dalek = { version = "3", features = ["getrandom"] }
+argon2 = "0.6"
+hkdf = "0.12"
+sha2 = "0.10"
+hmac = "0.12"
+chacha20poly1305 = "0.11"
+aes-gcm-siv = "0.12"
+hpke = { version = "0.15", default-features = false, features = ["alloc", "getrandom", "x25519", "chacha", "hkdfsha2"] }
+zeroize = { version = "1", features = ["derive"] }
+subtle = "2"
+getrandom = "0.3"
+thiserror = "2"
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+pyo3 = { version = "0.30", features = ["extension-module"] }
+
+[patch.crates-io]
+oqs-sys = { path = "vendor/oqs-sys" }
+
+[dev-dependencies]
+proptest = "1"
+
+[lints.rust]
+warnings = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

@@ -1,0 +1,22 @@
+{
+  "name": "@zerostudio/source-control-definitions",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./registry": {
+      "types": "./src/registry.ts",
+      "import": "./src/registry.ts"
+    }
+  },
+  "dependencies": {
+    "@zerostudio/source-control-azure-devops": "workspace:*",
+    "@zerostudio/source-control-bitbucket": "workspace:*",
+    "@zerostudio/source-control-core": "workspace:*",
+    "@zerostudio/source-control-cursor-origin": "workspace:*",
+    "@zerostudio/source-control-forgejo": "workspace:*",
+    "@zerostudio/source-control-gitcafe": "workspace:*",
+    "@zerostudio/source-control-github": "workspace:*",
+    "@zerostudio/source-control-gitlab": "workspace:*",
+    "@zerostudio/source-control-tanstack-source": "workspace:*"
+  }
+}
