@@ -308,6 +308,266 @@ fn stop_provider(dir: &Path, provider: &str) -> std::io::Result<serde_json::Valu
     Ok(serde_json::json!({"provider": provider, "stopped_pid": stopped}))
 }
 
+fn expand_home(raw: &str) -> PathBuf {
+    let home = std::env::var("HOME").unwrap_or_default();
+    if raw == "~" {
+        PathBuf::from(&home)
+    } else if let Some(rest) = raw.strip_prefix("~/") {
+        Path::new(&home).join(rest)
+    } else {
+        PathBuf::from(raw)
+    }
+}
+
+fn models_dir() -> PathBuf {
+    if let Ok(dir) = std::env::var("ZEROSTUDIO_CONFIG_DIR") {
+        return PathBuf::from(dir).join("models");
+    }
+    if let Ok(xdg) = std::env::var("XDG_CONFIG_HOME") {
+        return PathBuf::from(xdg).join("zerostudio").join("models");
+    }
+    Path::new(&std::env::var("HOME").unwrap_or_default())
+        .join(".config")
+        .join("zerostudio")
+        .join("models")
+}
+
+fn parse_port(text: &str) -> u16 {
+    for line in text.lines() {
+        let line = line.trim();
+        if let Some((k, v)) = line.split_once('=') {
+            if k.trim() == "port" {
+                if let Ok(p) = v.trim().parse::<u16>() {
+                    return p;
+                }
+            }
+        }
+    }
+    18080
+}
+
+fn sanitize_stem(stem: &str) -> String {
+    let cleaned: String = stem
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.' { c } else { '-' })
+        .collect();
+    let trimmed = cleaned.trim_matches('-');
+    if trimmed.is_empty() {
+        "model".to_string()
+    } else {
+        trimmed.to_string()
+    }
+}
+
+fn find_ctl_binary() -> Option<PathBuf> {
+    if let Ok(p) = std::env::var("ZERO_ENGINE_CTL") {
+        let pb = PathBuf::from(&p);
+        if pb.exists() {
+            return Some(pb);
+        }
+    }
+    let home = std::env::var("HOME").unwrap_or_default();
+    let local = Path::new(&home).join(".local/bin/zero-engine-ctl");
+    if local.exists() {
+        return Some(local);
+    }
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(dir) = exe.parent() {
+            let mut up = dir.to_path_buf();
+            for _ in 0..4 {
+                up.pop();
+            }
+            for cand in [
+                up.join("zero-engine/zero-engine-ctl/target/release/zero-engine-ctl"),
+                up.join("zero-engine/zero-engine-ctl/target/debug/zero-engine-ctl"),
+            ] {
+                if cand.exists() {
+                    return Some(cand);
+                }
+            }
+        }
+    }
+    which_cmd("zero-engine-ctl").map(PathBuf::from)
+}
+
+fn http_health_ok(port: u16) -> bool {
+    let Ok(mut stream) = TcpStream::connect(("127.0.0.1", port)) else {
+        return false;
+    };
+    let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
+    if stream
+        .write_all(b"GET /health HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n")
+        .is_err()
+    {
+        return false;
+    }
+    let mut buf = [0u8; 512];
+    match stream.read(&mut buf) {
+        Ok(n) => String::from_utf8_lossy(&buf[..n]).contains("200"),
+        Err(_) => false,
+    }
+}
+
+fn engine_state_path(dir: &Path) -> PathBuf {
+    dir.join("engine-state.json")
+}
+
+fn start_engine(dir: &Path, payload: &serde_json::Value) -> std::io::Result<serde_json::Value> {
+    let toml = payload.get("toml").and_then(|v| v.as_str()).unwrap_or("");
+    let stem = sanitize_stem(payload.get("stem").and_then(|v| v.as_str()).unwrap_or("model"));
+    let config_arg = payload.get("config").and_then(|v| v.as_str()).unwrap_or("");
+    let config_path: PathBuf = if !toml.trim().is_empty() {
+        let dest = models_dir().join(format!("{stem}.toml"));
+        if let Some(parent) = dest.parent() {
+            std::fs::create_dir_all(parent)?;
+        }
+        std::fs::write(&dest, toml)?;
+        dest
+    } else if !config_arg.trim().is_empty() {
+        expand_home(config_arg.trim())
+    } else {
+        let preferred = models_dir().join(format!("{stem}.toml"));
+        if preferred.exists() {
+            preferred
+        } else {
+            let mut found: Vec<PathBuf> = Vec::new();
+            if let Ok(entries) = std::fs::read_dir(models_dir()) {
+                for entry in entries.flatten() {
+                    let p = entry.path();
+                    if p.extension().map(|e| e == "toml").unwrap_or(false) && p.is_file() {
+                        found.push(p);
+                    }
+                }
+            }
+            found.sort();
+            found.into_iter().next().ok_or_else(|| {
+                std::io::Error::new(std::io::ErrorKind::NotFound, "no model config found; drop a .gguf in the UI first")
+            })?
+        }
+    };
+    let text = std::fs::read_to_string(&config_path)?;
+    let port = parse_port(&text);
+    if http_health_ok(port) {
+        return Ok(serde_json::json!({
+            "started": false,
+            "reachable": true,
+            "port": port,
+            "config": config_path.to_string_lossy(),
+        }));
+    }
+    let binary = find_ctl_binary().ok_or_else(|| {
+        std::io::Error::new(
+            std::io::ErrorKind::NotFound,
+            "zero-engine-ctl binary not found (looked in ~/.local/bin and the repo build output)",
+        )
+    })?;
+    std::fs::create_dir_all(dir)?;
+    let log_path = dir.join("engine-ctl.log");
+    let log = std::fs::OpenOptions::new().create(true).append(true).open(&log_path)?;
+    let log_err = log.try_clone()?;
+    let mut child = std::process::Command::new(&binary)
+        .args(["serve", "--config"])
+        .arg(&config_path)
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::from(log))
+        .stderr(std::process::Stdio::from(log_err))
+        .env("ZERO_ENGINE_SERVER", find_server_binary_for_engine().unwrap_or_default())
+        .spawn()?;
+    let pid = child.id();
+    std::mem::forget(child);
+    let state = serde_json::json!({
+        "pid": pid,
+        "port": port,
+        "config": config_path.to_string_lossy(),
+    });
+    std::fs::write(engine_state_path(dir), state.to_string())?;
+    let deadline = std::time::Instant::now() + Duration::from_secs(15);
+    let mut reachable = false;
+    while std::time::Instant::now() < deadline {
+        if http_health_ok(port) {
+            reachable = true;
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(300));
+    }
+    Ok(serde_json::json!({
+        "started": true,
+        "reachable": reachable,
+        "pid": pid,
+        "port": port,
+        "config": config_path.to_string_lossy(),
+        "binary": binary.to_string_lossy(),
+    }))
+}
+
+fn find_server_binary_for_engine() -> Option<String> {
+    let home = std::env::var("HOME").unwrap_or_default();
+    let local = Path::new(&home).join(".local/bin/zero-engine-server");
+    if local.exists() {
+        return Some(local.to_string_lossy().into_owned());
+    }
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(dir) = exe.parent() {
+            let mut up = dir.to_path_buf();
+            for _ in 0..4 {
+                up.pop();
+            }
+            for cand in [
+                up.join("zero-engine/zero-engine-server"),
+                up.join("zero-engine/upstream/build/bin/llama-server"),
+            ] {
+                if cand.exists() {
+                    return Some(cand.to_string_lossy().into_owned());
+                }
+            }
+        }
+    }
+    which_cmd("zero-engine-server")
+}
+
+fn stop_engine(dir: &Path) -> std::io::Result<serde_json::Value> {
+    let state_path = engine_state_path(dir);
+    let text = std::fs::read_to_string(&state_path).unwrap_or_default();
+    let state: serde_json::Value = serde_json::from_str(&text).unwrap_or(serde_json::json!({}));
+    let port = state.get("port").and_then(|v| v.as_u64()).unwrap_or(18080) as u16;
+    if let Ok(mut stream) = TcpStream::connect(("127.0.0.1", port)) {
+        let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
+        let _ = stream.write_all(b"POST /unload HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+        let _ = stream.read(&mut [0u8; 256]);
+    }
+    let mut stopped: Option<u64> = None;
+    if let Some(pid) = state.get("pid").and_then(|v| v.as_u64()) {
+        let _ = std::process::Command::new("kill").args(["-TERM", &pid.to_string()]).status();
+        std::thread::sleep(Duration::from_millis(300));
+        let alive = std::process::Command::new("kill")
+            .args(["-0", &pid.to_string()])
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .status()
+            .map(|s| s.success())
+            .unwrap_or(false);
+        if alive {
+            let _ = std::process::Command::new("kill").args(["-KILL", &pid.to_string()]).status();
+        }
+        stopped = Some(pid);
+    }
+    let _ = std::fs::remove_file(&state_path);
+    Ok(serde_json::json!({"stopped_pid": stopped, "port": port}))
+}
+
+fn engine_status(dir: &Path) -> serde_json::Value {
+    let text = std::fs::read_to_string(engine_state_path(dir)).unwrap_or_default();
+    let state: serde_json::Value = serde_json::from_str(&text).unwrap_or(serde_json::json!({}));
+    let port = state.get("port").and_then(|v| v.as_u64()).unwrap_or(18080) as u16;
+    serde_json::json!({
+        "reachable": http_health_ok(port),
+        "port": port,
+        "pid": state.get("pid").cloned().unwrap_or(serde_json::Value::Null),
+        "config": state.get("config").cloned().unwrap_or(serde_json::Value::Null),
+        "ctl_binary": find_ctl_binary().map(|p| p.to_string_lossy().into_owned()),
+    })
+}
+
 fn find_subslice(haystack: &[u8], needle: &[u8]) -> Option<usize> {
     haystack.windows(needle.len()).position(|w| w == needle)
 }
@@ -450,6 +710,22 @@ fn handle(stream: &mut TcpStream, dir: &Path) -> std::io::Result<()> {
         let logs = std::fs::read_to_string(session.join("session.log")).unwrap_or_default();
         let tail: String = logs.chars().rev().take(8000).collect::<String>().chars().rev().collect();
         return json_response(stream, "200 OK", &serde_json::json!({"provider": provider, "logs": tail}));
+    }
+    if path == "/engine/start" && method == "POST" {
+        let payload: serde_json::Value = serde_json::from_slice(&body).unwrap_or(serde_json::json!({}));
+        return match start_engine(dir, &payload) {
+            Ok(v) => json_response(stream, "200 OK", &v),
+            Err(e) => json_response(stream, "500 Internal Server Error", &serde_json::json!({"error": e.to_string()})),
+        };
+    }
+    if path == "/engine/stop" && method == "POST" {
+        return match stop_engine(dir) {
+            Ok(v) => json_response(stream, "200 OK", &v),
+            Err(e) => json_response(stream, "500 Internal Server Error", &serde_json::json!({"error": e.to_string()})),
+        };
+    }
+    if path == "/engine/status" && method == "GET" {
+        return json_response(stream, "200 OK", &engine_status(dir));
     }
     if let Some(rest) = path.strip_prefix("/skills/") {
         let segments: Vec<&str> = rest.split('/').collect();

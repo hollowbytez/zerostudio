@@ -100,3 +100,48 @@ fn failure_capture_to_skill_to_prompt_injection() {
     assert!(skill_files[0].contains("name:"));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn engine_start_stop_roundtrip() {
+    let bridge_port = free_port();
+    let ctl_port = free_port();
+    let dir: PathBuf = std::env::temp_dir().join(format!("harness-engine-it-{}-{bridge_port}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let binary = env!("CARGO_BIN_EXE_harness-bridge");
+    let child = Command::new(binary)
+        .env("HARNESS_DATA_DIR", &dir)
+        .env("HARNESS_PORT", bridge_port.to_string())
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn()
+        .unwrap();
+    let _guard = Guard(child);
+    let deadline = Instant::now() + Duration::from_secs(15);
+    let mut healthy = false;
+    while Instant::now() < deadline {
+        if let Ok(resp) = std::panic::catch_unwind(|| request(bridge_port, "GET", "/health", "")) {
+            if resp.contains("\"ok\":true") {
+                healthy = true;
+                break;
+            }
+        }
+        std::thread::sleep(Duration::from_millis(200));
+    }
+    assert!(healthy, "bridge did not become healthy");
+    let toml = format!(
+        "model_path = \"/nonexistent/model.gguf\"\nmmproj_path = \"\"\nthreads = 1\nctx_size = 512\nkv_cache_type = \"q4_0\"\nflash_attn = true\nn_gpu_layers = 0\nport = {ctl_port}\nidle_timeout_secs = 300\noom_risk = \"low\"\n"
+    );
+    let payload = serde_json::json!({"toml": toml, "stem": "engine-test-model"}).to_string();
+    let resp = request(bridge_port, "POST", "/engine/start", &payload);
+    assert!(resp.contains("\"reachable\":true"), "engine did not start: {resp}");
+    let health = request(ctl_port, "GET", "/health", "");
+    assert!(health.contains("\"running\":false"), "ctl should be idle: {health}");
+    let resp = request(bridge_port, "POST", "/engine/stop", "");
+    assert!(resp.contains("200"), "engine stop failed: {resp}");
+    std::thread::sleep(Duration::from_millis(800));
+    let after = request(bridge_port, "GET", "/engine/status", "");
+    assert!(after.contains("\"reachable\":false"), "engine should be stopped: {after}");
+    let _ = std::fs::remove_dir_all(&dir);
+}

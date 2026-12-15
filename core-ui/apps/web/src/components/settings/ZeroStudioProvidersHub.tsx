@@ -5,6 +5,7 @@ import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { m } from "~/i18n/messages";
+import { useStableCallback } from "../../hooks/useStableCallback";
 import { HarnessSkillsDrawer } from "./HarnessSkillsDrawer";
 import { useHideModeState } from "./HideModeToggle";
 import { resolvePrivacyBadge, saveEnabledGpus, type CloudGpuKind } from "./zerostudioPrivacy";
@@ -201,7 +202,7 @@ function LocalByomCard() {
   const loadFile = async (file: File) => {
     setError("");
     setFileName(file.name);
-    setExtra((prev) => ({ ...prev, modelPath: file.name }));
+    setExtra((prev) => ({ ...prev, modelPath: `~/models/${file.name}` }));
     try {
       const head = await file.slice(0, 16 * 1024 * 1024).arrayBuffer();
       const parsed = parseGgufHeader(head);
@@ -260,17 +261,46 @@ function LocalByomCard() {
     URL.revokeObjectURL(url);
   };
 
-  const pollEngine = async () => {
+  const startEngine = useStableCallback(async () => {
     try {
       const res = await fetch(`${ENGINE_URL}/health`);
       const body: unknown = await res.json();
       setEngineStatus(JSON.stringify(body));
+      return;
+    } catch {}
+    setEngineStatus(gt`Starting zero-engine-ctl via harness-bridge...`);
+    try {
+      const res = await fetch(`${BRIDGE_URL}/engine/start`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ toml, stem, config: configPath }),
+      });
+      const body: unknown = await res.json();
+      setEngineStatus(JSON.stringify(body));
+      for (let attempt = 0; attempt < 12; attempt += 1) {
+        try {
+          const health = await fetch(`${ENGINE_URL}/health`);
+          const healthBody: unknown = await health.json();
+          setEngineStatus(JSON.stringify(healthBody));
+          return;
+        } catch {
+          await new Promise((resolve) => globalThis.setTimeout(resolve, 1000));
+        }
+      }
     } catch {
       setEngineStatus(
-        gt`zero-engine-ctl not reachable on ${ENGINE_URL}. Run: zero-engine-ctl serve --config ${{ path: configPath }}`,
+        gt`zero-engine-ctl not reachable on ${ENGINE_URL} and harness-bridge could not start it. Run: zero-engine-ctl serve --config ${{ path: configPath }}`,
       );
     }
-  };
+  });
+
+  const startedRef = useRef(false);
+  // oxlint-disable-next-line zerostudio/no-unreasoned-state-sync -- syncs supervisor reachability from the loopback zero-engine-ctl service on mount
+  useEffect(() => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    void startEngine();
+  }, [startEngine]);
 
   const unload = async () => {
     try {
@@ -340,6 +370,23 @@ function LocalByomCard() {
       ) : null}
       {tuning ? (
         <div className="mt-3 space-y-2 text-xs">
+          <label className="block">
+            {gt`Model file path on disk`}
+            <Input
+              className="mt-1"
+              value={extra.modelPath}
+              onChange={(e) => setExtra((prev) => ({ ...prev, modelPath: e.target.value }))}
+            />
+          </label>
+          <label className="block">
+            {gt`Vision projector (mmproj) path, optional`}
+            <Input
+              className="mt-1"
+              value={extra.mmprojPath}
+              onChange={(e) => setExtra((prev) => ({ ...prev, mmprojPath: e.target.value }))}
+              placeholder="~/models/model-mmproj.gguf"
+            />
+          </label>
           <label className="block">
             {gt`Threads`}: {tuning.threads}
             <input
@@ -419,7 +466,7 @@ function LocalByomCard() {
             >
               {gt`Reveal Config File`}
             </Button>
-            <Button size="sm" variant="outline" onClick={() => void pollEngine()}>
+            <Button size="sm" variant="outline" onClick={() => void startEngine()}>
               {gt`Start / Status`}
             </Button>
             <Button size="sm" variant="outline" onClick={() => void unload()}>
