@@ -5,6 +5,7 @@ import * as Schema from "effect/Schema";
 import { useGT } from "gt-react";
 
 import { ProviderSettingsPanel } from "../components/settings/ProviderSettingsPanel";
+import { SettingsPageContainer } from "../components/settings/settingsLayout";
 import { ZeroStudioProvidersHub } from "../components/settings/ZeroStudioProvidersHub";
 import { useSettingsScope } from "../components/settings/SettingsScopeContext";
 
@@ -17,34 +18,29 @@ function SettingsProvidersRoute() {
   const gt = useGT();
   if (!environment) {
     return (
-      <div className="p-8">
+      <SettingsPageContainer>
         <p className="text-sm text-muted-foreground">
           {scope.kind === "environment"
             ? gt`Reconnect ${{ label: scope.label }} to set up its providers.`
             : gt`Connect an environment to set up its providers.`}
         </p>
         <ZeroStudioProvidersHub />
-      </div>
+      </SettingsPageContainer>
     );
   }
   return (
-    <>
-      <ProviderSettingsPanel
-        environmentId={environment.environmentId}
-        {...(target.instanceId ? { instanceId: target.instanceId } : {})}
-        projectIds={
-          scope.kind === "project" || scope.kind === "checkout"
-            ? scope.members
-                .filter((member) => member.environmentId === environment.environmentId)
-                .map((member) => member.id)
-            : []
-        }
-        scoped
-      />
-      <div className="px-8 pb-8">
-        <ZeroStudioProvidersHub />
-      </div>
-    </>
+    <ProviderSettingsPanel
+      environmentId={environment.environmentId}
+      {...(target.instanceId ? { instanceId: target.instanceId } : {})}
+      projectIds={
+        scope.kind === "project" || scope.kind === "checkout"
+          ? scope.members
+              .filter((member) => member.environmentId === environment.environmentId)
+              .map((member) => member.id)
+          : []
+      }
+      scoped
+    />
   );
 }
 
