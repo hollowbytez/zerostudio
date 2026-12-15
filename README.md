@@ -67,5 +67,5 @@ and a `.deb` when the packager is available). See `packaging/` for the
 
 `LEGAL.md` documents the unofficial-fork trademark posture, the BYOM policy,
 and the experimental-cryptography notice. `UPSTREAM_VERSIONS.md` records the
-exact upstream commits merged. This repository is local-only: it has no remote
-and no CI workflows by design.
+exact upstream commits merged. A release checklist and the build record
+are in `MORNING_REPORT.md`.

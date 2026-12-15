@@ -100,7 +100,7 @@ for artifact in "$ZS"/core-ui/release/ZeroStudio-*.AppImage "$ZS"/core-ui/releas
   if [ -f "$artifact" ]; then cp "$artifact" "$DIST/"; echo "upstream desktop artifact: $DIST/$(basename "$artifact")"; fi
 done
 if ! ls "$DIST"/ZeroStudio-*.AppImage >/dev/null 2>&1 && command -v curl >/dev/null 2>&1; then
-  TOOL=/tmp/opencode/appimagetool-x86_64.AppImage
+  TOOL=${TMPDIR:-/tmp}/zerostudio-tools/appimagetool-x86_64.AppImage
   if [ ! -x "$TOOL" ]; then
     curl -fsSL -o "$TOOL" "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage" || true
     chmod +x "$TOOL" 2>/dev/null || true
@@ -116,8 +116,8 @@ if ! ls "$DIST"/ZeroStudio-*.AppImage >/dev/null 2>&1 && command -v curl >/dev/n
     cp "$STAGE/icon-512x512.png" "$APPDIR/icon.png"
     cp "$STAGE/icon-512x512.png" "$APPDIR/zerostudio.png"
     ln -sf icon.png "$APPDIR/.DirIcon"
-    (cd /tmp/opencode && "$TOOL" --appimage-extract >/dev/null 2>&1 || true)
-    EXTRACTED=/tmp/opencode/squashfs-root/AppRun
+    mkdir -p "${TMPDIR:-/tmp}/zerostudio-tools"; (cd "${TMPDIR:-/tmp}/zerostudio-tools" && "$TOOL" --appimage-extract >/dev/null 2>&1 || true)
+    EXTRACTED=${TMPDIR:-/tmp}/zerostudio-tools/squashfs-root/AppRun
     if [ -x "$EXTRACTED" ]; then
       ARCH=x86_64 "$EXTRACTED" "$APPDIR" "$DIST/ZeroStudio.AppImage" 2>&1 | tail -5 || true
     fi

@@ -18,3 +18,11 @@ dist/
 *.deb
 *.gguf
 /core-ui/release/
+
+/core-ui/.repos/
+/zero-engine/zero-engine-server
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store

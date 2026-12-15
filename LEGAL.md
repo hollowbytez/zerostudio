@@ -57,7 +57,9 @@ Verbatim license texts are preserved in-tree: `core-ui/LICENSE` (MIT),
 `harness-engine/LICENSE` (Apache-2.0), `zero-engine/upstream/LICENSE` (MIT),
 and the `LICENSE-MIT` / `LICENSE-APACHE` files in this directory.
 
-## Local-only distribution
+## Distribution
 
-This tree is built and run locally. It has no git remote, no `.github/`
-workflows, and no publishing automation by design.
+Releases are built locally from this tree with `packaging/build-installers.sh`
+and the desktop script described in `MORNING_REPORT.md`. The CI workflow in
+`.github/workflows/ci.yml` is this project's own; no part of the build
+publishes model weights or phones home.
