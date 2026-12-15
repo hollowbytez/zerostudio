@@ -3,7 +3,10 @@ import { isScratchProject } from "@zerostudio/client-runtime/state/projects";
 import type { EnvironmentProject } from "@zerostudio/client-runtime/state/shell";
 import type { ProjectReadFileResult } from "@zerostudio/contracts";
 import { DEFAULT_SERVER_SETTINGS, T3_PROJECT_FILE_NAME } from "@zerostudio/contracts";
-import { resolveNewThreadEnvMode, resolveProjectSettings } from "@zerostudio/shared/projectSettings";
+import {
+  resolveNewThreadEnvMode,
+  resolveProjectSettings,
+} from "@zerostudio/shared/projectSettings";
 import { parseT3ProjectFile } from "@zerostudio/shared/t3ProjectFile";
 
 import { m } from "../../i18n/messages";

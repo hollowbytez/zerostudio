@@ -234,7 +234,7 @@ function runGit(
 class GitFixtureTemplates extends Context.Service<
   GitFixtureTemplates,
   { readonly repo: string; readonly bareRemote: string }
->()("t3/git/GitManager.test/GitFixtureTemplates") {}
+>()("zero/git/GitManager.test/GitFixtureTemplates") {}
 
 const layerGitFixtureTemplates = Layer.effect(
   GitFixtureTemplates,
@@ -2980,7 +2980,13 @@ it.layer(layerGitManagerTest)("GitManager", (it) => {
         const remoteDir = yield* createBareRemote();
         yield* runGit(repoDir, ["remote", "add", "origin", remoteDir]);
         yield* runGit(repoDir, ["push", "-u", "origin", "develop"]);
-        yield* runGit(repoDir, ["checkout", "-b", "zerostudio/feature", "--track", "origin/develop"]);
+        yield* runGit(repoDir, [
+          "checkout",
+          "-b",
+          "zerostudio/feature",
+          "--track",
+          "origin/develop",
+        ]);
         const readRemoteDevelop = runGit(repoDir, [
           "ls-remote",
           "origin",
@@ -3716,7 +3722,10 @@ it.layer(layerGitManagerTest)("GitManager", (it) => {
         const remoteDir = yield* createBareRemote();
         yield* runGit(repoDir, ["remote", "add", "origin", remoteDir]);
         yield* runGit(repoDir, ["push", "-u", "origin", "main"]);
-        const siblingDir = NodePath.join(yield* makeTempDir("zerostudio-git-manager-sibling-"), "wt");
+        const siblingDir = NodePath.join(
+          yield* makeTempDir("zerostudio-git-manager-sibling-"),
+          "wt",
+        );
         yield* runGit(repoDir, ["worktree", "add", "-b", "feature/sibling", siblingDir]);
         NodeFS.writeFileSync(NodePath.join(siblingDir, "first.txt"), "first\n");
         yield* runGit(siblingDir, ["add", "first.txt"]);
@@ -4371,7 +4380,10 @@ it.layer(layerGitManagerTest)("GitManager", (it) => {
       const driver = yield* GitVcsDriver.GitVcsDriver;
       const fetched = yield* driver.fetchWorktreeBaseCommit({ cwd: repoDir, refName: "stable" });
       expect(fetched).not.toBeNull();
-      const worktreePath = NodePath.join(yield* makeTempDir("zerostudio-git-worktrees-"), "feature");
+      const worktreePath = NodePath.join(
+        yield* makeTempDir("zerostudio-git-worktrees-"),
+        "feature",
+      );
       yield* driver.createWorktree({
         cwd: repoDir,
         path: worktreePath,
@@ -4435,7 +4447,10 @@ it.layer(layerGitManagerTest)("GitManager", (it) => {
         ]);
 
         const driver = yield* GitVcsDriver.GitVcsDriver;
-        const worktreePath = NodePath.join(yield* makeTempDir("zerostudio-git-worktrees-"), "feature");
+        const worktreePath = NodePath.join(
+          yield* makeTempDir("zerostudio-git-worktrees-"),
+          "feature",
+        );
         yield* driver.createWorktree({
           cwd: repoDir,
           path: worktreePath,
@@ -4726,7 +4741,7 @@ it.layer(layerGitManagerTest)("GitManager", (it) => {
           title: "Private fix",
           url,
           baseRefName: "main",
-          headRefName: "t3/fix",
+          headRefName: "zero/fix",
           state: "open",
         },
       });
@@ -4767,11 +4782,11 @@ it.layer(layerGitManagerTest)("GitManager", (it) => {
           "remote.pingdotgg.fetch",
           "+refs/heads/*:refs/remotes/pingdotgg/*",
         ]);
-        yield* runGit(repoDir, ["checkout", "-b", "t3/private-fix"]);
+        yield* runGit(repoDir, ["checkout", "-b", "zero/private-fix"]);
         NodeFS.writeFileSync(NodePath.join(repoDir, "private.txt"), "private\n");
         yield* runGit(repoDir, ["add", "private.txt"]);
         yield* runGit(repoDir, ["commit", "-m", "Private fix"]);
-        yield* runGit(repoDir, ["push", "-u", "pingdotgg", "t3/private-fix"]);
+        yield* runGit(repoDir, ["push", "-u", "pingdotgg", "zero/private-fix"]);
         const url = "https://source.tanstack.com/@pingdotgg/zerostudio/pull/42";
         const source = createFakeSourceControlProvider({
           kind: "tanstack-source",
@@ -4781,7 +4796,7 @@ it.layer(layerGitManagerTest)("GitManager", (it) => {
               title: "Private fix",
               url,
               baseRefName: "main",
-              headRefName: "t3/private-fix",
+              headRefName: "zero/private-fix",
               state: "open",
               isCrossRepository: true,
               headRepositoryNameWithOwner: "pingdotgg/zerostudio.private",

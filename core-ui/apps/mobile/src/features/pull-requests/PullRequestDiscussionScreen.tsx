@@ -12,7 +12,10 @@ import {
   squashAtomCommandFailure,
 } from "@zerostudio/client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
-import { pullRequestConversationThreads, type PullRequestThreadComment } from "@zerostudio/contracts";
+import {
+  pullRequestConversationThreads,
+  type PullRequestThreadComment,
+} from "@zerostudio/contracts";
 import { T, useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";
 import { ScrollView, View, type ScrollViewInstance } from "react-native";

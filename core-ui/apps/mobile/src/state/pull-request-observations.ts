@@ -6,7 +6,11 @@ import {
   type ObservedPullRequestStatus,
 } from "@zerostudio/client-runtime/state/pull-requests";
 import { threadPullRequestKeyOf } from "@zerostudio/client-runtime/thread-pull-requests";
-import type { EnvironmentId, PullRequestSummary, ThreadPullRequestLink } from "@zerostudio/contracts";
+import type {
+  EnvironmentId,
+  PullRequestSummary,
+  ThreadPullRequestLink,
+} from "@zerostudio/contracts";
 import { Atom, type AtomRegistry } from "effect/reactivity";
 
 import { rememberBounded } from "./thread-pr-presentation";

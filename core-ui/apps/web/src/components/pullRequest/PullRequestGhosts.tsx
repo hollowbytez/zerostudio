@@ -1,4 +1,8 @@
-import type { PullRequestListEntry, PullRequestSummary, ScopedThreadRef } from "@zerostudio/contracts";
+import type {
+  PullRequestListEntry,
+  PullRequestSummary,
+  ScopedThreadRef,
+} from "@zerostudio/contracts";
 import {
   ArrowLeftIcon,
   ChevronRightIcon,

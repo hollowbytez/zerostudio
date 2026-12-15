@@ -521,19 +521,19 @@ describe("threadLinkContextReferences", () => {
         "[Written](https://app.zerostudio.local/threads/env-2/t3)",
       ].join(" "),
       [],
-      ({ threadId }) => (threadId === "t3" ? undefined : `Title ${threadId}`),
+      ({ threadId }) => (threadId === "zero" ? undefined : `Title ${threadId}`),
     );
     expect(pasted.text).toBe(
       [
         reference("env-1", "t1", "Title t1"),
         reference("env-1", "t2", "Title t2"),
-        reference("env-2", "t3", "Written"),
+        reference("env-2", "zero", "Written"),
       ].join(" "),
     );
     expect(pasted.records).toEqual([
       threadContextRecord(thread("env-1", "t1"), "Title t1"),
       threadContextRecord(thread("env-1", "t2"), "Title t2"),
-      threadContextRecord(thread("env-2", "t3"), "Written"),
+      threadContextRecord(thread("env-2", "zero"), "Written"),
     ]);
   });
 

@@ -12,7 +12,7 @@ describe("scrubFeedback", () => {
     [
       "known values only as whole words",
       "t3_feedback failed for t3 and Bob, not bobcat",
-      ["t3", "Bob", "x"],
+      ["zero", "Bob", "x"],
       "t3_feedback failed for t3 and [redacted], not bobcat",
     ],
     [

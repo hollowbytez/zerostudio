@@ -106,11 +106,17 @@ export const traceMaxFilesConfig = Config.Int("ZEROSTUDIO_TRACE_MAX_FILES").pipe
 const EnvServerConfig = Config.all({
   logLevel: Config.LogLevel("ZEROSTUDIO_LOG_LEVEL").pipe(Config.withDefault("Info")),
   traceMinLevel: Config.LogLevel("ZEROSTUDIO_TRACE_MIN_LEVEL").pipe(Config.withDefault("Info")),
-  traceTimingEnabled: Config.Boolean("ZEROSTUDIO_TRACE_TIMING_ENABLED").pipe(Config.withDefault(true)),
+  traceTimingEnabled: Config.Boolean("ZEROSTUDIO_TRACE_TIMING_ENABLED").pipe(
+    Config.withDefault(true),
+  ),
   traceFile: traceFileConfig,
-  traceMaxBytes: Config.Int("ZEROSTUDIO_TRACE_MAX_BYTES").pipe(Config.withDefault(10 * 1024 * 1024)),
+  traceMaxBytes: Config.Int("ZEROSTUDIO_TRACE_MAX_BYTES").pipe(
+    Config.withDefault(10 * 1024 * 1024),
+  ),
   traceMaxFiles: traceMaxFilesConfig,
-  traceBatchWindowMs: Config.Int("ZEROSTUDIO_TRACE_BATCH_WINDOW_MS").pipe(Config.withDefault(1_000)),
+  traceBatchWindowMs: Config.Int("ZEROSTUDIO_TRACE_BATCH_WINDOW_MS").pipe(
+    Config.withDefault(1_000),
+  ),
   otlpTracesUrl: Config.String("ZEROSTUDIO_OTLP_TRACES_URL").pipe(
     Config.option,
     Config.map(Option.getOrUndefined),

@@ -21,7 +21,9 @@ describe("prompt-link-model", () => {
       }),
     ).toBe("prompt=Review+this&repo=pingdotgg%2Fzerostudio");
     expect(
-      promptLinkSearchFromQuery(new URLSearchParams("prompt=Hi&pr=pingdotgg/zerostudio/12&foo=bar")),
+      promptLinkSearchFromQuery(
+        new URLSearchParams("prompt=Hi&pr=pingdotgg/zerostudio/12&foo=bar"),
+      ),
     ).toBe("prompt=Hi&pr=pingdotgg%2Fzerostudio%2F12");
     expect(withoutPromptLinkParams({ prompt: "Hi", repo: "a/b", keep: 1 })).toEqual({ keep: 1 });
   });

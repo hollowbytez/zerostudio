@@ -24,9 +24,12 @@ const noopTracker: QuiescenceTracker = {
  * Optional runtime hook for deterministic settling in tests.
  * Defaults to a zero-overhead no-op in production.
  */
-export class Quiescence extends Context.Reference<QuiescenceTracker>("@zerostudio/shared/Quiescence", {
-  defaultValue: () => noopTracker,
-}) {}
+export class Quiescence extends Context.Reference<QuiescenceTracker>(
+  "@zerostudio/shared/Quiescence",
+  {
+    defaultValue: () => noopTracker,
+  },
+) {}
 
 export interface QuiescenceSnapshot {
   readonly busy: number;

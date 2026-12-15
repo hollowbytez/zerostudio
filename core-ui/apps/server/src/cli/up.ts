@@ -92,7 +92,8 @@ const readSetup = Effect.fn("cli.up.read_setup")(function* () {
     connect,
     connectRevoked,
     lan: Option.getOrElse(lan, () => servesThisHome),
-    lanFromOldDefault: Option.isNone(lan) && servesThisHome && entries.ZEROSTUDIO_HOST === undefined,
+    lanFromOldDefault:
+      Option.isNone(lan) && servesThisHome && entries.ZEROSTUDIO_HOST === undefined,
     host: entries.ZEROSTUDIO_HOST,
   } satisfies Setup;
 });

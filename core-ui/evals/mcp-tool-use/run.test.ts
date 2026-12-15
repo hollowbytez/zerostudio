@@ -256,7 +256,11 @@ const template = {
   tools: [
     { name: "mcp__host__term_Bash", input_schema: { type: "object" } },
     { name: "mcp__host__clown_ToolSearch", input_schema: { type: "object" } },
-    { name: "mcp__zerostudio__retired_tool", input_schema: { type: "object" }, defer_loading: true },
+    {
+      name: "mcp__zerostudio__retired_tool",
+      input_schema: { type: "object" },
+      defer_loading: true,
+    },
   ],
 };
 

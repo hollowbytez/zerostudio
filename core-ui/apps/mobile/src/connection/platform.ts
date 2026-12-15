@@ -4,7 +4,10 @@ import {
   ConnectionTransientError,
   Wakeups,
 } from "@zerostudio/client-runtime/connection";
-import { managedRelayAccountChanges, managedRelaySessionAtom } from "@zerostudio/client-runtime/relay";
+import {
+  managedRelayAccountChanges,
+  managedRelaySessionAtom,
+} from "@zerostudio/client-runtime/relay";
 import * as Clock from "effect/Clock";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";

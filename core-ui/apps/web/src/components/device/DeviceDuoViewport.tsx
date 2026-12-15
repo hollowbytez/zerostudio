@@ -4,7 +4,10 @@ import type { DuoViewer } from "@zerostudio/client-runtime/device/duo-viewer";
 import type { DeviceModelSource } from "@zerostudio/client-runtime/device/model";
 import type { createPhoneInteraction } from "@zerostudio/client-runtime/device/phone-interaction";
 import { createCanvasFrameSink } from "@zerostudio/client-runtime/device/frame";
-import type { DeviceScreenSize, DeviceStreamClient } from "@zerostudio/client-runtime/device/stream";
+import type {
+  DeviceScreenSize,
+  DeviceStreamClient,
+} from "@zerostudio/client-runtime/device/stream";
 import { createDuoPinch } from "@zerostudio/client-runtime/device/duo-control";
 import { mountDeviceViewer } from "./mountDeviceViewer";
 

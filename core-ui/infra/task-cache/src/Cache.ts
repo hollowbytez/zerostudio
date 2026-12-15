@@ -207,7 +207,15 @@ const make = Effect.gen(function* () {
               }
               if (operation === "fetch") {
                 const result = yield* protocol("fetch", () =>
-                  fetchMetadata(request, bindings, context, "zerostudio", defaults, deadline, stats),
+                  fetchMetadata(
+                    request,
+                    bindings,
+                    context,
+                    "zerostudio",
+                    defaults,
+                    deadline,
+                    stats,
+                  ),
                 );
                 return result.response;
               }

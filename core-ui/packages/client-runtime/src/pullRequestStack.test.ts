@@ -1,4 +1,8 @@
-import { ProjectId, type PullRequestStack, type ThreadPullRequestLink } from "@zerostudio/contracts";
+import {
+  ProjectId,
+  type PullRequestStack,
+  type ThreadPullRequestLink,
+} from "@zerostudio/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

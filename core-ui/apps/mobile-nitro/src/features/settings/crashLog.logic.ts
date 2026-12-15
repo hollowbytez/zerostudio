@@ -81,7 +81,9 @@ export function formatStartupCrashReport(
   records: ReadonlyArray<StartupCrashRecord>,
   app: { readonly version: string; readonly build?: string },
 ): string {
-  const header = app.build ? `ZeroStudio ${app.version} (${app.build})` : `ZeroStudio ${app.version}`;
+  const header = app.build
+    ? `ZeroStudio ${app.version} (${app.build})`
+    : `ZeroStudio ${app.version}`;
   // oxlint-disable-next-line zerostudio/no-untranslated-copy -- crash report text shared with maintainers
   if (records.length === 0) return `${header}\nNo startup crashes recorded.`;
   return [

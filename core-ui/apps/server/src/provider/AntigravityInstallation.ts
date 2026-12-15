@@ -11,7 +11,10 @@ import {
   type ServerProviderCompatibilityAdvisory,
 } from "@zerostudio/contracts";
 import * as HostProcess from "@zerostudio/shared/HostProcess";
-import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@zerostudio/shared/nodeRuntime";
+import {
+  resolveNodeExecutable,
+  nodeRuntimeUnavailableMessage,
+} from "@zerostudio/shared/nodeRuntime";
 import { resolveCommandPath, resolveSpawnCommand } from "@zerostudio/shared/shell";
 import * as Clock from "effect/Clock";
 import * as Cause from "effect/Cause";
@@ -47,7 +50,10 @@ import {
   parseAntigravityCliRelease,
   type AntigravityCliReleaseAsset,
 } from "./antigravityCliRelease.ts";
-import { antigravityServesZeroStudio, makeAntigravityAcpRuntime } from "./acp/AntigravityAcpSupport.ts";
+import {
+  antigravityServesZeroStudio,
+  makeAntigravityAcpRuntime,
+} from "./acp/AntigravityAcpSupport.ts";
 import {
   buildAntigravityAcpSpawnInput,
   prepareAntigravityProfile,
@@ -145,7 +151,7 @@ interface AntigravityInstallationService {
 export class AntigravityInstallation extends Context.Service<
   AntigravityInstallation,
   AntigravityInstallationService
->()("t3/provider/AntigravityInstallation") {
+>()("zero/provider/AntigravityInstallation") {
   static readonly layer = Layer.effect(
     AntigravityInstallation,
     Effect.gen(function* () {

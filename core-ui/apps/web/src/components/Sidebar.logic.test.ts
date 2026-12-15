@@ -45,7 +45,13 @@ import {
   adjacentGroupMembers,
   placePinnedGroups,
 } from "@zerostudio/client-runtime/state/thread-groups";
-import { EnvironmentId, ProjectId, ProviderInstanceId, RunId, ThreadId } from "@zerostudio/contracts";
+import {
+  EnvironmentId,
+  ProjectId,
+  ProviderInstanceId,
+  RunId,
+  ThreadId,
+} from "@zerostudio/contracts";
 
 import { DEFAULT_INTERACTION_MODE, DEFAULT_RUNTIME_MODE, type Thread } from "../types";
 import { makeThreadFixture, type ThreadFixtureOverrides } from "../test-fixtures";
@@ -104,7 +110,7 @@ function makeLatestRun(overrides?: {
 }
 
 describe("withoutRemovedCheckout", () => {
-  const worktree = { branch: "t3/task", worktreePath: "/worktrees/task" };
+  const worktree = { branch: "zero/task", worktreePath: "/worktrees/task" };
   const removed = { branch: null, worktreePath: null };
 
   it.each([

@@ -94,7 +94,7 @@ function useSampleChipContent(): ThreadRowItemContent {
       workspaceRoot: null,
       faviconPath: null,
     },
-    branch: "t3/mobile-workflows",
+    branch: "zero/mobile-workflows",
     isWorktree: true,
     issues: [{ displayKey: "#41" }, { displayKey: "#42" }],
     pr: presentThreadPr(
@@ -103,7 +103,7 @@ function useSampleChipContent(): ThreadRowItemContent {
         title,
         url: "https://example.com/pull/18642",
         baseRef: "main",
-        headRef: "t3/mobile-workflows",
+        headRef: "zero/mobile-workflows",
         state: "merged",
       },
       null,

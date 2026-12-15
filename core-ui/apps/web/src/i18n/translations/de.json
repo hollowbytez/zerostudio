@@ -7444,14 +7444,14 @@
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "zero"
     },
     " bereits hast. Wenn",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "zero"
     },
     " nach der Installation nicht gefunden wird, füge den Ordner, den das Installationsprogramm nennt, zu deinem PATH hinzu."
   ],
@@ -13490,7 +13490,7 @@
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "zero"
     },
     " zu verwenden."
   ],
@@ -13499,7 +13499,7 @@
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "zero"
     },
     " in jedem Terminal. Fügt eine Zeile zu",
     " ",
@@ -23108,7 +23108,11 @@
   "b71568956ab7ff02": [["label"], " anheften"],
   "4b3c32488aeb6888": ["Die Sitzung dieses Geräts auf ", ["host"], " ist abgelaufen"],
   "4f999b756625e3c9": ["Der Zugriff dieses Geräts auf ", ["host"], " wurde widerrufen"],
-  "2c0262f6931c8c4d": ["ZeroStudio auf ", ["host"], " hat die Anmeldung dieses Geräts nicht erhalten"],
+  "2c0262f6931c8c4d": [
+    "ZeroStudio auf ",
+    ["host"],
+    " hat die Anmeldung dieses Geräts nicht erhalten"
+  ],
   "96b19540d3b0d48b": "ZeroStudio hat den Anmeldenachweis dieses Geräts abgelehnt",
   "133b5b6c6db541b9": [
     "ZeroStudio auf ",
@@ -23554,7 +23558,11 @@
   "50423d47fe8e463f": "Diese Kopie kann keine Updates installieren. Starte das AppImage direkt oder installiere unter Ubuntu oder Debian das .deb-Paket.",
   "c38ec1ad5100c82e": "Manuelles Update erforderlich",
   "bfd4ecb7c3b3287e": "Downloads öffnen",
-  "f463760dbdf1e4fa": ["Aktualisiere ZeroStudio auf diesem Computer manuell auf ", ["version"], "."],
+  "f463760dbdf1e4fa": [
+    "Aktualisiere ZeroStudio auf diesem Computer manuell auf ",
+    ["version"],
+    "."
+  ],
   "280f5129804c69ed": [["label"], " (optional)"],
   "025dcc42eb22e58a": "Threads bei deiner letzten Nachricht öffnen",
   "3b2d9ef9d4799c03": "Threads öffnen",

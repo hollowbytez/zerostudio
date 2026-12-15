@@ -491,7 +491,7 @@ describe("Regressions: Provider Event Ingestion", () => {
     Effect.gen(function* () {
       const parent = Thread.ref(`worktree-parent-${renamed ? "renamed" : "kept"}`);
       const child = Thread.ref(`worktree-child-${renamed ? "renamed" : "kept"}`);
-      const branch = renamed ? "t3/abcd1234" : "child-feature";
+      const branch = renamed ? "zero/abcd1234" : "child-feature";
       const worktree = yield* makeWorktree(branch);
       // T3 renamed the temporary branch before this child's creation committed.
       if (renamed) yield* worktree.renameBranch("generated-branch");

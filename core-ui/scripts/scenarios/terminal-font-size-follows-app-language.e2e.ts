@@ -14,7 +14,9 @@ test(
     await screen.getByText("Terminal work", { exact: false }).first().waitFor({ timeout: 120_000 });
 
     const openSettings = async (page: string) => {
-      await device.openLink(`zerostudio-dev://settings/${page}`, { app: "com.hollowbytez.zerostudio.dev" });
+      await device.openLink(`zerostudio-dev://settings/${page}`, {
+        app: "com.hollowbytez.zerostudio.dev",
+      });
       await device.alert("accept").catch(() => {});
     };
     await openSettings("language");

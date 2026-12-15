@@ -171,7 +171,12 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
 
         yield* fileSystem.makeDirectory(nestedWorkspace, { recursive: true });
         yield* git(repoRoot, ["init"]);
-        yield* git(repoRoot, ["remote", "add", "origin", "git@github.com:ZeroStudio/zerostudio.git"]);
+        yield* git(repoRoot, [
+          "remote",
+          "add",
+          "origin",
+          "git@github.com:ZeroStudio/zerostudio.git",
+        ]);
 
         const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
         const identity = yield* resolver.resolve(nestedWorkspace);
@@ -316,7 +321,12 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       });
 
       yield* git(cwd, ["init"]);
-      yield* git(cwd, ["remote", "add", "origin", "git@gitlab.com:ZeroStudio/platform/zerostudio.git"]);
+      yield* git(cwd, [
+        "remote",
+        "add",
+        "origin",
+        "git@gitlab.com:ZeroStudio/platform/zerostudio.git",
+      ]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);

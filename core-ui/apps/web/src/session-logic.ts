@@ -1,4 +1,7 @@
-import type { ThreadStructure, ThreadStructureRuntime } from "@zerostudio/client-runtime/state/shell";
+import type {
+  ThreadStructure,
+  ThreadStructureRuntime,
+} from "@zerostudio/client-runtime/state/shell";
 import { msg, plural, part } from "gt-react";
 import { resolveThreadWorkingStartedAt } from "@zerostudio/client-runtime/state/models";
 import {
@@ -38,7 +41,10 @@ import type {
   ThreadPendingApproval,
   ThreadPendingUserInput,
 } from "@zerostudio/client-runtime/state/thread-requests";
-import type { ThreadRunSummary, ThreadRuntimeSummary } from "@zerostudio/client-runtime/state/shell";
+import type {
+  ThreadRunSummary,
+  ThreadRuntimeSummary,
+} from "@zerostudio/client-runtime/state/shell";
 import { threadRuntimeHasInterruptibleRun } from "@zerostudio/client-runtime/state/thread-execution";
 import {
   turnItemIsWithdrawnReply,

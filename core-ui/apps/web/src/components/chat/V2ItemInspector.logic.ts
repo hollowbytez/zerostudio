@@ -1,4 +1,7 @@
-import type { OrchestrationV2FileChangeDetail, OrchestrationV2TurnItem } from "@zerostudio/contracts";
+import type {
+  OrchestrationV2FileChangeDetail,
+  OrchestrationV2TurnItem,
+} from "@zerostudio/contracts";
 import { turnItemHasDetail } from "@zerostudio/client-runtime/work-log/item-detail";
 import { isHostPath, resolveWorkspaceFilePath } from "@zerostudio/shared/path";
 import { collectToolFilePaths } from "@zerostudio/shared/toolActivity";

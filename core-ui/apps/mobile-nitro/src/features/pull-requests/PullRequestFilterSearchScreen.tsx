@@ -4,7 +4,11 @@ import {
   pullRequestLabelColors,
   toggledPullRequestLabels,
 } from "@zerostudio/client-runtime/pull-request-list";
-import { EnvironmentId, ProjectId, type PullRequestFilterOptionsInput } from "@zerostudio/contracts";
+import {
+  EnvironmentId,
+  ProjectId,
+  type PullRequestFilterOptionsInput,
+} from "@zerostudio/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";

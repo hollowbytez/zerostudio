@@ -10,7 +10,10 @@ import {
 } from "@zerostudio/contracts";
 import * as AcpRegistryRuntimeCoordinator from "@zerostudio/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
 import * as AcpRegistrySupport from "@zerostudio/provider-acp-registry/server/AcpRegistrySupport";
-import { AcpRegistryAdapterDriver, AcpRegistryDriver } from "@zerostudio/provider-acp-registry/server";
+import {
+  AcpRegistryAdapterDriver,
+  AcpRegistryDriver,
+} from "@zerostudio/provider-acp-registry/server";
 import {
   ACP_REGISTRY_PROVIDER,
   makeAcpRegistryAdapter,

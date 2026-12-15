@@ -9,7 +9,7 @@ const saved: McpServerConfig = {
     type: "http",
     url: "https://tracker.example/mcp",
     headers: [{ name: "Authorization", value: "", sensitive: true, valueRedacted: true }],
-    oauth: { clientId: "t3" },
+    oauth: { clientId: "zero" },
   },
 };
 

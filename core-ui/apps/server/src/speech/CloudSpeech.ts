@@ -301,7 +301,7 @@ export class CloudSpeech extends Context.Service<
       encoding?: SpeechAudioEncoding,
     ) => Effect.Effect<string, CloudSpeechError | SpeechInvalidAudioError | ServerSettingsError>;
   }
->()("t3/speech/CloudSpeech") {}
+>()("zero/speech/CloudSpeech") {}
 
 export const layer = Layer.effect(
   CloudSpeech,

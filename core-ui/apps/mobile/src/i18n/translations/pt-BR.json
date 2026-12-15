@@ -13639,7 +13639,11 @@
   "4f999b756625e3c9": ["O acesso deste dispositivo a ", ["host"], " foi revogado"],
   "2c0262f6931c8c4d": ["O ZeroStudio em ", ["host"], " não recebeu o login deste dispositivo"],
   "96b19540d3b0d48b": "O ZeroStudio rejeitou a prova de login deste dispositivo",
-  "133b5b6c6db541b9": ["O ZeroStudio em ", ["host"], " rejeitou a prova de login deste dispositivo"],
+  "133b5b6c6db541b9": [
+    "O ZeroStudio em ",
+    ["host"],
+    " rejeitou a prova de login deste dispositivo"
+  ],
   "99764ff16fb386f2": ["Este dispositivo não tem permissão para acessar ", ["host"]],
   "f121312ffb55e385": [
     "A sessão deste dispositivo em ",

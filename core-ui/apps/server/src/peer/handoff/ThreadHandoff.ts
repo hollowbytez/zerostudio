@@ -116,7 +116,7 @@ export class ThreadHandoff extends Context.Service<
     /** Settles one thread's move now: what the follower does when its turn ends. */
     readonly settle: (threadId: ThreadId) => Effect.Effect<void>;
   }
->()("t3/peer/handoff/ThreadHandoff") {}
+>()("zero/peer/handoff/ThreadHandoff") {}
 
 const STILL_FENCED =
   "This thread arrived over a limited link. Its user here makes it a normal thread before it can move on.";

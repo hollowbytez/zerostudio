@@ -17,7 +17,7 @@ import {
   type InputCategoryDigests,
   type Step,
 } from "./check-changed.ts";
-import { decide, readWorkspace } from "../.github/scripts/ci-changes.cjs";
+import { decide, readWorkspace } from "./ci-changes.cjs";
 
 describe("check:changed", () => {
   it.effect(

@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useState } from "react";
-import { SparklesIcon, XIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BotIcon, XIcon } from "lucide-react";
 import { useGT } from "gt-react";
 
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { reportUserCorrection } from "../../harnessBridgeClient";
+import { useStableCallback } from "../../hooks/useStableCallback";
 
 const BRIDGE_URL = "http://127.0.0.1:47831";
 
@@ -35,7 +36,7 @@ export function HarnessSkillsDrawer() {
   const [correction, setCorrection] = useState("");
   const [status, setStatus] = useState("");
 
-  const refresh = useCallback(async () => {
+  const refresh = useStableCallback(async () => {
     try {
       const res = await fetch(`${BRIDGE_URL}/skills`);
       const body: unknown = await res.json();
@@ -48,8 +49,9 @@ export function HarnessSkillsDrawer() {
         gt`Harness bridge unreachable at ${BRIDGE_URL}. Start it with harness-bridge; learned skills live in ~/.local/share/zerostudio/harness/skills.`,
       );
     }
-  }, [gt]);
+  });
 
+  // oxlint-disable-next-line zerostudio/no-unreasoned-state-sync -- syncs the skills list from harness-bridge whenever the drawer opens
   useEffect(() => {
     if (open) void refresh();
   }, [open, refresh]);
@@ -102,18 +104,22 @@ export function HarnessSkillsDrawer() {
       setStatus(JSON.stringify(body));
       await refresh();
     } catch {
-      setStatus(gt`Reflection failed — bridge unreachable.`);
+      setStatus(gt`Reflection failed: bridge unreachable.`);
     }
   };
 
   return (
     <>
       <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
-        <SparklesIcon className="size-3.5" aria-hidden />
+        <BotIcon className="size-3.5" aria-hidden />
         {gt`Skills`}
       </Button>
       {open ? (
-        <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-label={gt`Self-Learning / Skills`}>
+        <div
+          className="fixed inset-0 z-50 flex justify-end"
+          role="dialog"
+          aria-label={gt`Self-Learning / Skills`}
+        >
           <button
             type="button"
             aria-label={gt`Close skills drawer`}
@@ -128,7 +134,12 @@ export function HarnessSkillsDrawer() {
                   {gt`harness2 Propose–Probe–Compose lessons from thread completions, tool errors, and corrections.`}
                 </p>
               </div>
-              <Button size="sm" variant="ghost" onClick={() => setOpen(false)} aria-label={gt`Close`}>
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => setOpen(false)}
+                aria-label={gt`Close`}
+              >
                 <XIcon className="size-4" aria-hidden />
               </Button>
             </div>
@@ -146,7 +157,9 @@ export function HarnessSkillsDrawer() {
                   {gt`Refresh`}
                 </Button>
               </div>
-              {status ? <p className="mt-2 break-all text-xs text-muted-foreground">{status}</p> : null}
+              {status ? (
+                <p className="mt-2 break-all text-xs text-muted-foreground">{status}</p>
+              ) : null}
               <div className="mt-3 flex gap-2">
                 <Input
                   value={correction}

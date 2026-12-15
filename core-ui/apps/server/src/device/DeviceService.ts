@@ -35,7 +35,10 @@ import {
 import { extractPng } from "@zerostudio/shared/png";
 import { SshCommandError } from "@zerostudio/ssh/errors";
 import * as FileSystem from "effect/FileSystem";
-import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@zerostudio/shared/nodeRuntime";
+import {
+  resolveNodeExecutable,
+  nodeRuntimeUnavailableMessage,
+} from "@zerostudio/shared/nodeRuntime";
 import * as Path from "effect/Path";
 import {
   DeviceToolchainInstallError,
@@ -299,7 +302,7 @@ export class DeviceService extends Context.Service<
       idle: Effect.Effect<boolean>,
     ) => Effect.Effect<boolean, DeviceError>;
   }
->()("t3/device/DeviceService") {}
+>()("zero/device/DeviceService") {}
 
 // Opening one pool model or AVD twice gives two devices; then the opened-as id names neither.
 const sessionsOpenedBy = (sessions: ReadonlyArray<DeviceSession>, deviceId: DeviceId) => {

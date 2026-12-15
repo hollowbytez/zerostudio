@@ -1,0 +1,16 @@
+[Unit]
+Description=PQ tunnel for the Zeon loopback worker
+After=network.target
+Wants=network.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-%h/.config/zeon/tunnel.env
+ExecStart=/bin/bash %h/Documents/ZeonEncryption/deploy/pq-tunnel.sh up
+ExecStop=/bin/bash %h/Documents/ZeonEncryption/deploy/pq-tunnel.sh down
+RemainAfterExit=yes
+TimeoutStartSec=30
+UMask=0077
+
+[Install]
+WantedBy=default.target

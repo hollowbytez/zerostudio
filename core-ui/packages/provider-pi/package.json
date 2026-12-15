@@ -32,8 +32,8 @@
   "devDependencies": {
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@zerostudio/provider-testing": "workspace:*",
     "@types/node": "catalog:",
+    "@zerostudio/provider-testing": "workspace:*",
     "vite-plus": "catalog:"
   }
 }

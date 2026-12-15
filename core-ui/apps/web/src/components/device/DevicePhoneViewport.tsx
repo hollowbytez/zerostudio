@@ -7,7 +7,10 @@ import type {
 } from "@zerostudio/client-runtime/device/model";
 import type { DeviceShapeProfile } from "@zerostudio/client-runtime/device/shape-profile";
 import type { createPhoneInteraction } from "@zerostudio/client-runtime/device/phone-interaction";
-import type { DeviceScreenSize, DeviceStreamClient } from "@zerostudio/client-runtime/device/stream";
+import type {
+  DeviceScreenSize,
+  DeviceStreamClient,
+} from "@zerostudio/client-runtime/device/stream";
 import { mountDeviceViewer } from "./mountDeviceViewer";
 
 const loadPhoneViewer = () => import("@zerostudio/client-runtime/device/phone-viewer");

@@ -1,5 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthSettingsWriteScope, type EnvironmentId, sessionGrantsScope } from "@zerostudio/contracts";
+import {
+  AuthSettingsWriteScope,
+  type EnvironmentId,
+  sessionGrantsScope,
+} from "@zerostudio/contracts";
 import { ChevronDownIcon, PlusIcon, RotateCcwIcon, XIcon } from "lucide-react";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";

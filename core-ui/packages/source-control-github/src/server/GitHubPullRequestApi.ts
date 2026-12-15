@@ -1,4 +1,7 @@
-import { isCommitSha, normalizeHost } from "@zerostudio/source-control-core/server/pullRequestUtils";
+import {
+  isCommitSha,
+  normalizeHost,
+} from "@zerostudio/source-control-core/server/pullRequestUtils";
 import {
   diffFileSection,
   truncateLongDiffLines,

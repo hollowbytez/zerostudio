@@ -1,4 +1,9 @@
-import { EnvironmentId, ProjectId, SourceControlProviderKind, ThreadId } from "@zerostudio/contracts";
+import {
+  EnvironmentId,
+  ProjectId,
+  SourceControlProviderKind,
+  ThreadId,
+} from "@zerostudio/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 const state = vi.hoisted(() => ({ openIssue: vi.fn() }));

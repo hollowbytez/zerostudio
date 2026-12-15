@@ -36,7 +36,10 @@ import {
   ProviderInteractionMode,
   RuntimeMode,
 } from "@zerostudio/contracts";
-import { wasBootstrapThreadDeleted, wasLaunchThreadIdTaken } from "@zerostudio/client-runtime/errors";
+import {
+  wasBootstrapThreadDeleted,
+  wasLaunchThreadIdTaken,
+} from "@zerostudio/client-runtime/errors";
 import {
   declinePendingApprovals,
   sendApprovalFeedback,

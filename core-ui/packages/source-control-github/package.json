@@ -28,8 +28,8 @@
   "devDependencies": {
     "@effect/graphql-generator": "catalog:",
     "@effect/vitest": "catalog:",
-    "@zerostudio/source-control-testing": "workspace:*",
     "@types/node": "catalog:",
+    "@zerostudio/source-control-testing": "workspace:*",
     "vite-plus": "catalog:"
   }
 }

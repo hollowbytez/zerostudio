@@ -295,7 +295,7 @@ it.layer(
                   : Effect.sync(() => {
                       installs++;
                       return {
-                        program: ["t3"],
+                        program: ["zero"],
                         baseDir,
                         unitPath: status.unitPath,
                         logPath: status.logPath,
@@ -349,10 +349,16 @@ it.layer(
 });
 
 it("rewrites only the named service.env keys and keeps the user's lines", () => {
-  const before = ["# my settings", "ZEROSTUDIO_PORT=4000", "export ZEROSTUDIO_LAN=0", "ZEROSTUDIO_LAN=1", ""];
-  expect(upsertServiceEnv(before.join("\n"), { ZEROSTUDIO_LAN: "true", ZEROSTUDIO_HOST: undefined })).toBe(
-    ["# my settings", "ZEROSTUDIO_PORT=4000", "ZEROSTUDIO_LAN=true", ""].join("\n"),
-  );
+  const before = [
+    "# my settings",
+    "ZEROSTUDIO_PORT=4000",
+    "export ZEROSTUDIO_LAN=0",
+    "ZEROSTUDIO_LAN=1",
+    "",
+  ];
+  expect(
+    upsertServiceEnv(before.join("\n"), { ZEROSTUDIO_LAN: "true", ZEROSTUDIO_HOST: undefined }),
+  ).toBe(["# my settings", "ZEROSTUDIO_PORT=4000", "ZEROSTUDIO_LAN=true", ""].join("\n"));
   expect(upsertServiceEnv("", { ZEROSTUDIO_LAN: "false" })).toBe("ZEROSTUDIO_LAN=false\n");
   expect(
     upsertServiceEnv('ZEROSTUDIO_LAN="a\nb"\nCUSTOM="x\nZEROSTUDIO_LAN=y"\nZEROSTUDIO_LAN=true\n', {

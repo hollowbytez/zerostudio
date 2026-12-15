@@ -22,7 +22,7 @@ export class RemoteOpenTargets extends Context.Service<
     /** Waits for an expired value's refresh instead of answering stale. */
     readonly resolveSettledTargets: () => Effect.Effect<ReadonlyArray<RemoteOpenTarget>>;
   }
->()("t3/environment/RemoteOpenTargets") {}
+>()("zero/environment/RemoteOpenTargets") {}
 
 /** @public */
 export const make = Effect.gen(function* () {

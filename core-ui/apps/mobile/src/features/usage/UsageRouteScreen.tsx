@@ -1,7 +1,11 @@
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { ChatGptUsageSummary } from "./ChatGptUsageSummary";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
-import { EnvironmentId, USAGE_CONTRACT_VERSION, type UsageProviderKind } from "@zerostudio/contracts";
+import {
+  EnvironmentId,
+  USAGE_CONTRACT_VERSION,
+  type UsageProviderKind,
+} from "@zerostudio/contracts";
 import { type RouteProp, useIsFocused, useRoute } from "@react-navigation/native";
 import { toggleUsageProvider } from "@zerostudio/client-runtime/state/usage";
 import {
@@ -25,7 +29,10 @@ import {
   formatUsd,
   makeWindow,
 } from "@zerostudio/shared/usageFormat";
-import { formatUsageContractMismatch, usageSourceMessages } from "@zerostudio/shared/usageFormatCopy";
+import {
+  formatUsageContractMismatch,
+  usageSourceMessages,
+} from "@zerostudio/shared/usageFormatCopy";
 import {
   msg,
   T,

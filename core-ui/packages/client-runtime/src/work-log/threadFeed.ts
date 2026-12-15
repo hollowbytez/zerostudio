@@ -68,7 +68,12 @@ import type {
   ScheduledTaskId,
   TurnItemId,
 } from "@zerostudio/contracts";
-import { idleCompactionOf, isCompactionCommandMessage, RunId, ThreadId } from "@zerostudio/contracts";
+import {
+  idleCompactionOf,
+  isCompactionCommandMessage,
+  RunId,
+  ThreadId,
+} from "@zerostudio/contracts";
 import {
   classifyToolActivity,
   collectToolFilePaths,

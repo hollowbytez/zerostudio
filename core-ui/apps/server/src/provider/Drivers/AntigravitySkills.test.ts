@@ -64,7 +64,13 @@ it.layer(NodeServices.layer)("discoverAntigravitySkills", (it) => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const workspace = yield* makeWorkspace();
-      const profileDirectory = path.join(workspace.userHome, "t3", "providers", "antigravity", "p");
+      const profileDirectory = path.join(
+        workspace.userHome,
+        "zero",
+        "providers",
+        "antigravity",
+        "p",
+      );
       const plugins = path.join(profileDirectory, "config", "plugins");
       const skill = (name: string) => `---\nname: ${name}\ndescription: From ${name}.\n---\n`;
       for (const plugin of ["demo", "off", "solo"]) {
@@ -129,7 +135,13 @@ it.layer(NodeServices.layer)("discoverAntigravitySkills", (it) => {
       const fileSystem = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const workspace = yield* makeWorkspace();
-      const profileDirectory = path.join(workspace.userHome, "t3", "providers", "antigravity", "p");
+      const profileDirectory = path.join(
+        workspace.userHome,
+        "zero",
+        "providers",
+        "antigravity",
+        "p",
+      );
       const plugins = path.join(profileDirectory, "config", "plugins");
       for (const [plugin, manifest] of [
         ["ok", { name: "ok" }],

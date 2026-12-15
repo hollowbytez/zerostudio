@@ -412,7 +412,9 @@ export function linkPairingNotice(
     case "offline":
       return {
         title: resolve(msg`${{ target }} is not online in ZeroStudio.`),
-        detail: resolve(msg("Start ZeroStudio there, then reconnect to link without a pairing code.")),
+        detail: resolve(
+          msg("Start ZeroStudio there, then reconnect to link without a pairing code."),
+        ),
         reconnect: true,
       };
   }

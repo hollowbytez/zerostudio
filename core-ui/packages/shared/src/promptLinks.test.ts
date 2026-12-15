@@ -124,7 +124,9 @@ describe("link round trips", () => {
     });
     const path = promptLinkAppPath(link);
     expect(path).toBe(new URL(link).pathname + new URL(link).search);
-    expect(new URL(link).searchParams.get("repo")).toBe("https://bitbucket.org/pingdotgg/zerostudio");
+    expect(new URL(link).searchParams.get("repo")).toBe(
+      "https://bitbucket.org/pingdotgg/zerostudio",
+    );
     const parsed = parseNewThreadLink(new URL(link).search, {
       ...noSourceControl,
       repository: (url) => ({ host: "bitbucket.org", path: "pingdotgg/zerostudio", url }),
@@ -170,7 +172,9 @@ describe("link round trips", () => {
     const canParse = URL.canParse;
     Reflect.deleteProperty(URL, "canParse");
     try {
-      expect(promptLinkAppPath("https://app.zerostudio.local/new?prompt=hi")).toBe("/new?prompt=hi");
+      expect(promptLinkAppPath("https://app.zerostudio.local/new?prompt=hi")).toBe(
+        "/new?prompt=hi",
+      );
       expect(promptLinkAppPath("https://app.zerostudio.local/")).toBeNull();
       expect(promptLinkAppPath("not a url")).toBeNull();
     } finally {

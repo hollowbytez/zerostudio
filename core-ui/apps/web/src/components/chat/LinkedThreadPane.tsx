@@ -1,4 +1,7 @@
-import { isLinkedThreadWorking, linkedThreadFailure } from "@zerostudio/client-runtime/linked-thread";
+import {
+  isLinkedThreadWorking,
+  linkedThreadFailure,
+} from "@zerostudio/client-runtime/linked-thread";
 import type { ScopedThreadRef } from "@zerostudio/contracts";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { EyeIcon, PlugIcon } from "lucide-react";

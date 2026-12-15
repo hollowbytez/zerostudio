@@ -22,9 +22,9 @@ irm https://zerostudio.local/install.ps1 | iex
 
 Set `ZEROSTUDIO_CHANNEL=nightly` for nightly builds or `ZEROSTUDIO_VERSION=<ver>` to pin a version. To try once without installing, run `npx zero@latest` (requires Node.js; always runs the latest stable release).
 
-| Task                          | Command                                                                 |
-| ----------------------------- | ----------------------------------------------------------------------- |
-| Start server and open web app | `zero` (or `zero ./my-project`)                                             |
+| Task                          | Command                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------- |
+| Start server and open web app | `zero` (or `zero ./my-project`)                                           |
 | Start server without browser  | `zero serve`                                                              |
 | Set up remote access          | `zero up` ([Remote access](./remote-access.md))                           |
 | Run in the background         | `zero service install` ([Background service](./background-service.md))    |
@@ -48,13 +48,13 @@ node apps/server/dist/bin.mjs
 
 Choose your installer on the [download page](https://zerostudio.local/download) or install via a package manager:
 
-| Platform                | Command                                                          |
-| ----------------------- | ---------------------------------------------------------------- |
-| macOS                   | `brew install --cask zerostudio`                                    |
+| Platform                | Command                                                                     |
+| ----------------------- | --------------------------------------------------------------------------- |
+| macOS                   | `brew install --cask zerostudio`                                            |
 | Windows                 | `winget install ZeroStudio.ZeroStudio` or `scoop install extras/zerostudio` |
-| Debian / Ubuntu         | `sudo apt install ./T3-Code-*.deb`                               |
-| Arch Linux              | `yay -S zerostudio-bin` (or `yay -S zerostudio-nightly-bin`)             |
-| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#zerostudio`     |
+| Debian / Ubuntu         | `sudo apt install ./T3-Code-*.deb`                                          |
+| Arch Linux              | `yay -S zerostudio-bin` (or `yay -S zerostudio-nightly-bin`)                |
+| Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#zerostudio`            |
 
 If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
 
@@ -109,8 +109,8 @@ If a working CLI times out during ZeroStudio's readiness check, increase its pro
 ZEROSTUDIO_CODEX_PROBE_TIMEOUT_MS=60000 ZEROSTUDIO_CLAUDE_PROBE_TIMEOUT_MS=60000 t3 serve
 ```
 
-| Provider     | Environment variable                   |
-| ------------ | -------------------------------------- |
+| Provider     | Environment variable                       |
+| ------------ | ------------------------------------------ |
 | Codex        | `ZEROSTUDIO_CODEX_PROBE_TIMEOUT_MS`        |
 | Claude       | `ZEROSTUDIO_CLAUDE_PROBE_TIMEOUT_MS`       |
 | Grok Build   | `ZEROSTUDIO_CURSOR_PROBE_TIMEOUT_MS`       |

@@ -562,7 +562,10 @@ describe("DesktopBackendConfiguration", () => {
         const configuration = yield* DesktopBackendConfiguration.DesktopBackendConfiguration;
         const primary = yield* configuration.resolvePrimary;
         const wsl = yield* configuration.resolveWsl({ port: 5050, distro: null });
-        assert.equal(wsl.env.ZEROSTUDIO_DESKTOP_HOST_SCOPE, primary.env.ZEROSTUDIO_DESKTOP_HOST_SCOPE);
+        assert.equal(
+          wsl.env.ZEROSTUDIO_DESKTOP_HOST_SCOPE,
+          primary.env.ZEROSTUDIO_DESKTOP_HOST_SCOPE,
+        );
         assert.include((wsl.env.WSLENV ?? "").split(":"), "ZEROSTUDIO_DESKTOP_HOST_SCOPE");
         return primary.env.ZEROSTUDIO_DESKTOP_HOST_SCOPE;
       }).pipe(

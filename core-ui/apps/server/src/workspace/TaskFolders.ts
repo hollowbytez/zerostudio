@@ -22,7 +22,10 @@ import {
 } from "@zerostudio/contracts";
 import { isNetworkPath, isSameOrInsideProjectPath, isWslSharePath } from "@zerostudio/shared/path";
 import { resolveProjectSettings } from "@zerostudio/shared/projectSettings";
-import { flattenTemporaryWorktreeBranchName, isTemporaryWorktreeBranch } from "@zerostudio/shared/git";
+import {
+  flattenTemporaryWorktreeBranchName,
+  isTemporaryWorktreeBranch,
+} from "@zerostudio/shared/git";
 import * as HostProcess from "@zerostudio/shared/HostProcess";
 import { windowsSystem32Path } from "@zerostudio/shared/windowsSystem";
 import * as KeyedLock from "@zerostudio/shared/KeyedLock";
@@ -270,7 +273,7 @@ export class TaskFolders extends Context.Service<
       projectId: ProjectId,
     ) => Effect.Effect<WorkspaceLayoutCommandsResult, TaskFolderError>;
   }
->()("t3/workspace/TaskFolders") {}
+>()("zero/workspace/TaskFolders") {}
 
 const isTaskFolderError = Schema.is(TaskFolderError);
 
@@ -334,7 +337,7 @@ export const projectCommandsForAgent = (
 };
 
 /** Only `layoutCommand` makes one, so nothing runs that was not checked there. */
-const cleared: unique symbol = Symbol("t3/workspace/TaskFolders/cleared");
+const cleared: unique symbol = Symbol("zero/workspace/TaskFolders/cleared");
 interface ClearedLayoutCommand {
   readonly [cleared]: true;
   readonly text: string;

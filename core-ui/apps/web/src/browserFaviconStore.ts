@@ -4,7 +4,11 @@ import {
   scopedThreadKey,
   scopeProjectRef,
 } from "@zerostudio/client-runtime/environment";
-import type { DesktopPreviewFavicon, ScopedProjectRef, ScopedThreadRef } from "@zerostudio/contracts";
+import type {
+  DesktopPreviewFavicon,
+  ScopedProjectRef,
+  ScopedThreadRef,
+} from "@zerostudio/contracts";
 import * as Option from "effect/Option";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";

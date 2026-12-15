@@ -1418,7 +1418,10 @@ export function acpMcpContext(
       },
       ...bridgedUserServers,
     ],
-    acpServers: [{ type: "acp", name: "zerostudio", serverId: "zerostudio" }, ...bridgedUserServers],
+    acpServers: [
+      { type: "acp", name: "zerostudio", serverId: "zerostudio" },
+      ...bridgedUserServers,
+    ],
     httpServers:
       mcpOverHttp === true
         ? [

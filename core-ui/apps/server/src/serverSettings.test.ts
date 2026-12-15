@@ -524,7 +524,9 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       Layer.provideMerge(Layer.fresh(SqlitePersistence.layerMemory)),
       Layer.provideMerge(
         Layer.fresh(
-          ServerConfig.layerTest(process.cwd(), { prefix: "zerostudio-settings-secret-cache-test-" }),
+          ServerConfig.layerTest(process.cwd(), {
+            prefix: "zerostudio-settings-secret-cache-test-",
+          }),
         ),
       ),
     );
@@ -2294,7 +2296,9 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))(
       const shared = ServerSecretStore.layer.pipe(
         Layer.provideMerge(Layer.fresh(SqlitePersistence.layerMemory)),
         Layer.provideMerge(
-          Layer.fresh(ServerConfig.layerTest(process.cwd(), { prefix: "zerostudio-hidden-secret-" })),
+          Layer.fresh(
+            ServerConfig.layerTest(process.cwd(), { prefix: "zerostudio-hidden-secret-" }),
+          ),
         ),
       );
       const withPolicy = <A, E>(

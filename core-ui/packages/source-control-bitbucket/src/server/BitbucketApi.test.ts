@@ -305,7 +305,10 @@ it.effect.each([false, true])(
       response: () =>
         Response.json({
           ...bitbucketPullRequest,
-          source: { ...bitbucketPullRequest.source, repository: { full_name: "pingdotgg/zerostudio" } },
+          source: {
+            ...bitbucketPullRequest.source,
+            repository: { full_name: "pingdotgg/zerostudio" },
+          },
         }),
     });
     return Effect.gen(function* () {
@@ -430,7 +433,10 @@ it.effect("prefers an explicit repository and uses context when the repository i
       remoteName: "origin",
       remoteUrl: "alice+ci@bitbucket.org:another/context.git",
     };
-    for (const repository of ["pingdotgg/zerostudio", "https://bitbucket.org/pingdotgg/zerostudio.git"]) {
+    for (const repository of [
+      "pingdotgg/zerostudio",
+      "https://bitbucket.org/pingdotgg/zerostudio.git",
+    ]) {
       yield* bitbucket.getRepositoryCloneUrls({ cwd: "/repo", context, repository });
     }
     yield* bitbucket.getDefaultBranch({ cwd: "/repo", context });

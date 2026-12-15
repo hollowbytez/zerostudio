@@ -1576,10 +1576,10 @@ export interface SearchMatchHint {
   readonly ranges: ReadonlyArray<SearchRange>;
 }
 
-// Most threads' branches start with the app's own worktree prefix ("t3/", and
-// "zerostudio/" before it, "t3-<hex>" when a "t3" branch blocks nested refs), so
+// Most threads' branches start with the app's own worktree prefix ("zero/", and
+// "zerostudio/" before it, "t3-<hex>" when a "zero" branch blocks nested refs), so
 // "t3 connect" would match nearly every thread.
-// Only before more text, so typing "t3/" does not empty the list for a keystroke.
+// Only before more text, so typing "zero/" does not empty the list for a keystroke.
 const WORKTREE_BRANCH_PREFIX_PATTERN = new RegExp(
   `^(?:(?:${WORKTREE_BRANCH_PREFIX}|zerostudio)/(?=\\S)|${WORKTREE_BRANCH_PREFIX}-(?=[0-9a-f]{8}$))`,
 );

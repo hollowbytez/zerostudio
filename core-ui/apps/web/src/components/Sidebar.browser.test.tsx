@@ -1356,7 +1356,10 @@ describe("sidebar thread group collapse", () => {
   // regression: #51884 toggling a group in Snoozed collapsed the same group in Active above it
   it("expands a group in Snoozed without collapsing it in Active", async () => {
     using stack = new DisposableStack();
-    for (const key of ["zerostudio:sidebar:collapsed-groups", "zerostudio:sidebar:snoozed-expanded"]) {
+    for (const key of [
+      "zerostudio:sidebar:collapsed-groups",
+      "zerostudio:sidebar:snoozed-expanded",
+    ]) {
       const previous = window.localStorage.getItem(key);
       stack.defer(() =>
         previous === null

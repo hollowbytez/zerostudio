@@ -269,7 +269,8 @@ function resolveMacBundleInfoPlistStrings(executableName) {
     CFBundleIconFile: "icon.icns",
     NSScreenCaptureUsageDescription:
       "ZeroStudio captures the active window when you use the snapshot shortcut.",
-    NSDocumentsFolderUsageDescription: "ZeroStudio reads project files you open in the desktop app.",
+    NSDocumentsFolderUsageDescription:
+      "ZeroStudio reads project files you open in the desktop app.",
   };
 }
 

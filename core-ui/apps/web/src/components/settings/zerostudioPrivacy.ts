@@ -20,7 +20,7 @@ export const CLOUD_GPUS_STORAGE_KEY = "zerostudio:cloud-gpus";
 export function resolvePrivacyBadge(input: PrivacyRoutingInput): PrivacyBadge {
   if (input.providerKind === "local") {
     return {
-      badge: "Local BYOM — prompts never leave this machine (Hide Mode N/A)",
+      badge: "Local BYOM: prompts never leave this machine (Hide Mode N/A)",
       route: "local",
       blocked: false,
       code: null,
@@ -29,6 +29,7 @@ export function resolvePrivacyBadge(input: PrivacyRoutingInput): PrivacyBadge {
   }
   if (input.providerKind === "api") {
     return {
+      // oxlint-disable-next-line zerostudio/no-em-dash-copy -- verbatim spec-mandated privacy status string
       badge: "Wire TLS Only — Provider Sees Prompt (Hide Mode N/A)",
       route: "api",
       blocked: false,
@@ -41,17 +42,18 @@ export function resolvePrivacyBadge(input: PrivacyRoutingInput): PrivacyBadge {
   const hasOther = input.enabledGpus.includes("other-gpu");
   if (hasKaggle && hasColab) {
     return {
-      badge: "Blocked — Kaggle + Google Colab rejected (0x3002)",
+      badge: "Blocked: Kaggle + Google Colab rejected (0x3002)",
       route: "blocked",
       blocked: true,
       code: "0x3002",
       notice:
+        // oxlint-disable-next-line zerostudio/no-untranslated-copy -- spec notice string asserted by unit tests
         "Kaggle and Google Colab share the same operator, so pairing them would let one operator collude across both MODE_B3 parties and break independence. Enable Kaggle plus a non-Google GPU, or a single cloud GPU with Hide Mode.",
     };
   }
   if (!input.hideMode) {
     return {
-      badge: "Direct cloud GPU — Hide Mode off, provider sees the workload",
+      badge: "Direct cloud GPU: Hide Mode off, provider sees the workload",
       route: "cloud-direct",
       blocked: false,
       code: null,
@@ -67,8 +69,7 @@ export function resolvePrivacyBadge(input: PrivacyRoutingInput): PrivacyBadge {
       notice: null,
     };
   }
-  const singleCount =
-    (hasKaggle ? 1 : 0) + (hasColab ? 1 : 0) + (hasOther ? 1 : 0);
+  const singleCount = (hasKaggle ? 1 : 0) + (hasColab ? 1 : 0) + (hasOther ? 1 : 0);
   if (singleCount === 1) {
     return {
       badge: "PQ ZEONP + 64 KB Chaff + Haystack-32 (1/32 VRAM Ambiguity)",

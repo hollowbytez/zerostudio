@@ -70,7 +70,7 @@ export class SpeechModelStore extends Context.Service<
     /** Removes ZeroStudio's file or link; a linked file itself is left in place. */
     readonly remove: (model: ModelFile) => Effect.Effect<void, PlatformError>;
   }
->()("t3/speech/SpeechModelStore") {}
+>()("zero/speech/SpeechModelStore") {}
 
 const DOWNLOAD_ATTEMPTS = 3;
 const PARTIAL_FILENAME =

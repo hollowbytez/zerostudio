@@ -530,7 +530,8 @@ export const checkPiProviderStatus = Effect.fn("checkPiProviderStatus")(function
         version: null,
         status: "error",
         auth: { status: "unknown" },
-        message: "ZeroStudio could not determine the Pi version. Update Pi, then refresh its status.",
+        message:
+          "ZeroStudio could not determine the Pi version. Update Pi, then refresh its status.",
       },
     });
   }

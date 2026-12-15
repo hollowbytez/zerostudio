@@ -25,7 +25,11 @@ import type {
   ProjectSearchEntriesResult,
 } from "@zerostudio/contracts";
 import * as HostProcess from "@zerostudio/shared/HostProcess";
-import { isExplicitRelativePath, isNetworkPath, isWindowsAbsolutePath } from "@zerostudio/shared/path";
+import {
+  isExplicitRelativePath,
+  isNetworkPath,
+  isWindowsAbsolutePath,
+} from "@zerostudio/shared/path";
 import { PATH_QUERY_PREFIX_PATTERN } from "@zerostudio/shared/searchRanking";
 
 import { expandHomePath } from "@zerostudio/provider-core/server/pathExpansion";
@@ -116,7 +120,7 @@ export class WorkspaceEntries extends Context.Service<
     ) => Effect.Effect<ProjectSearchContentsResult, WorkspaceEntriesError>;
     readonly refresh: (cwd: string, mode?: "passive") => Effect.Effect<void>;
   }
->()("t3/workspace/WorkspaceEntries") {}
+>()("zero/workspace/WorkspaceEntries") {}
 
 /** Ignored files offered for copying; more than this is a build folder, not config. */
 const IGNORED_FILES_LIMIT = 200;

@@ -7375,14 +7375,14 @@
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "zero"
     },
     ". Si no se encuentra",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "zero"
     },
     " después de instalarlo, añade a tu PATH la carpeta que indique el instalador."
   ],
@@ -13345,7 +13345,7 @@
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "zero"
     },
     "."
   ],
@@ -13354,7 +13354,7 @@
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "zero"
     },
     " desde cualquier terminal. Añade una línea a",
     " ",
@@ -13526,7 +13526,11 @@
       "count",
       "plural",
       {
-        "one": ["ZeroStudio quitó ", ["count"], " carácter oculto. Lee el prompt antes de enviarlo."],
+        "one": [
+          "ZeroStudio quitó ",
+          ["count"],
+          " carácter oculto. Lee el prompt antes de enviarlo."
+        ],
         "other": [
           "ZeroStudio quitó ",
           ["count"],

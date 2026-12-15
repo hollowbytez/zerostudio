@@ -1,4 +1,8 @@
-import { type AntigravitySettings, ProviderInstanceId, UsageReadError } from "@zerostudio/contracts";
+import {
+  type AntigravitySettings,
+  ProviderInstanceId,
+  UsageReadError,
+} from "@zerostudio/contracts";
 import { expandHomePath } from "@zerostudio/provider-core/server/pathExpansion";
 import * as ProviderHost from "@zerostudio/provider-core/server/ProviderHost";
 import type {
@@ -49,7 +53,7 @@ export class AntigravityUsage extends Context.Service<
     }) => Effect.Effect<ReadonlyArray<ProviderUsageScan>, UsageReadError>;
     readonly awaitPersisted: Effect.Effect<void>;
   }
->()("t3/provider/Drivers/AntigravityUsage") {}
+>()("zero/provider/Drivers/AntigravityUsage") {}
 
 const make = Effect.gen(function* () {
   const digest = yield* Digest.Digest;

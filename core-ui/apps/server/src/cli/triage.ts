@@ -6,7 +6,11 @@ import * as NodeReadlinePromises from "node:readline/promises";
 
 import * as HostProcess from "@zerostudio/shared/HostProcess";
 import { windowsSystem32Path } from "@zerostudio/shared/windowsSystem";
-import { isCommandAvailable, resolveCommandPath, resolveSpawnCommand } from "@zerostudio/shared/shell";
+import {
+  isCommandAvailable,
+  resolveCommandPath,
+  resolveSpawnCommand,
+} from "@zerostudio/shared/shell";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";

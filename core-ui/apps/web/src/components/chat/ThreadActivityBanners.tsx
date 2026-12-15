@@ -6,7 +6,10 @@ import type {
   ProviderDriverKind,
   ThreadId,
 } from "@zerostudio/contracts";
-import type { EnvironmentThreadShell, ThreadStructure } from "@zerostudio/client-runtime/state/shell";
+import type {
+  EnvironmentThreadShell,
+  ThreadStructure,
+} from "@zerostudio/client-runtime/state/shell";
 import {
   sideThreadOpenIntentOf,
   type SideThreadOpenIntent,

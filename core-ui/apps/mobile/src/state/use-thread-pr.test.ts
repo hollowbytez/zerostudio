@@ -45,7 +45,11 @@ describe("resolveThreadPrSource compatibility", () => {
     number: 1,
     url: "https://github.com/zerostudio/zerostudio/pull/1",
   };
-  const branchRef = { ...legacyRef, number: 2, url: "https://github.com/zerostudio/zerostudio/pull/2" };
+  const branchRef = {
+    ...legacyRef,
+    number: 2,
+    url: "https://github.com/zerostudio/zerostudio/pull/2",
+  };
 
   it("uses snapshots without polling once the server config loads", () => {
     expect(

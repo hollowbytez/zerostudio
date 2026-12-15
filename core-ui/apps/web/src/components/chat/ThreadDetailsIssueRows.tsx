@@ -1,4 +1,8 @@
-import { threadIssueKeyOf, type ScopedThreadRef, type ThreadIssueLink } from "@zerostudio/contracts";
+import {
+  threadIssueKeyOf,
+  type ScopedThreadRef,
+  type ThreadIssueLink,
+} from "@zerostudio/contracts";
 import { useGT, useLocale, plural, part } from "gt-react";
 import { MessageSquareIcon } from "lucide-react";
 import type { MouseEvent } from "react";

@@ -1,7 +1,10 @@
 import { msg } from "gt-react";
 import { thrownErrorMessage } from "@zerostudio/client-runtime/errors";
 import { m } from "~/i18n/messages";
-import type { EnvironmentThreadShell, ThreadStructure } from "@zerostudio/client-runtime/state/shell";
+import type {
+  EnvironmentThreadShell,
+  ThreadStructure,
+} from "@zerostudio/client-runtime/state/shell";
 import type { ComposerThreadTarget } from "../../composerDraftStore";
 import type { ComposerHandleRef } from "../../composerHandleContext";
 import type { SessionPhase } from "../../types";

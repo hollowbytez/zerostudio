@@ -58,7 +58,7 @@ function DiskTooltip({
   const diskCount = storage.disks.length;
   const hasWarning = diskPressure === "severe" || diskPressure === "elevated";
   const warningFreeBytes =
-    storage.primarySource === "t3"
+    storage.primarySource === "zero"
       ? pressureFreeBytes != null
         ? Math.min(storage.primary.freeBytes, pressureFreeBytes)
         : storage.primary.freeBytes

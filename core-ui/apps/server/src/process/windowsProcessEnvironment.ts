@@ -29,7 +29,7 @@ export interface WindowsProcessEnvironment {
 
 /** Lazily loads `ffi-rs` and opens kernel32/ntdll on first use; returns null if unavailable. */
 export const NativeBinding = Context.Reference<typeof import("ffi-rs") | null>(
-  "t3/process/windowsProcessEnvironment/NativeBinding",
+  "zero/process/windowsProcessEnvironment/NativeBinding",
   {
     defaultValue: () => {
       try {

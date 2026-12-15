@@ -71,7 +71,10 @@ import * as Schema from "effect/Schema";
 import { formatComposerModelMention } from "@zerostudio/client-runtime/composer-model-mentions";
 import { isPasteAsTextShortcut } from "@zerostudio/client-runtime/text-paste";
 import { scopedThreadKey, scopeThreadRef } from "@zerostudio/client-runtime/environment";
-import { isTriggerAtPromptStart, serializeComposerFileLink } from "@zerostudio/shared/composerTrigger";
+import {
+  isTriggerAtPromptStart,
+  serializeComposerFileLink,
+} from "@zerostudio/shared/composerTrigger";
 import {
   canFallbackLocalFileToPath,
   type FolderDropTarget,

@@ -5,9 +5,12 @@ import * as NodeDns from "node:dns";
 import * as NodeOS from "node:os";
 import * as NodeSea from "node:sea";
 
-export const Platform = Context.Reference<NodeJS.Platform>("@zerostudio/shared/HostProcess/Platform", {
-  defaultValue: () => process.platform,
-});
+export const Platform = Context.Reference<NodeJS.Platform>(
+  "@zerostudio/shared/HostProcess/Platform",
+  {
+    defaultValue: () => process.platform,
+  },
+);
 
 export const Architecture = Context.Reference<NodeJS.Architecture>(
   "@zerostudio/shared/HostProcess/Architecture",
@@ -64,15 +67,18 @@ export const Hostname = Context.Reference<string>("@zerostudio/shared/HostProces
   defaultValue: () => NodeOS.hostname(),
 });
 
-export const Username = Context.Reference<string | null>("@zerostudio/shared/HostProcess/Username", {
-  defaultValue: () => {
-    try {
-      return NodeOS.userInfo().username.trim() || null;
-    } catch {
-      return null;
-    }
+export const Username = Context.Reference<string | null>(
+  "@zerostudio/shared/HostProcess/Username",
+  {
+    defaultValue: () => {
+      try {
+        return NodeOS.userInfo().username.trim() || null;
+      } catch {
+        return null;
+      }
+    },
   },
-});
+);
 
 export const HomeDirectory = Context.Reference<string>(
   "@zerostudio/shared/HostProcess/HomeDirectory",
@@ -114,9 +120,12 @@ export const InvokedAs = Context.Reference<string>("@zerostudio/shared/HostProce
   defaultValue: () => process.argv0,
 });
 
-export const IsExecutable = Context.Reference<boolean>("@zerostudio/shared/HostProcess/IsExecutable", {
-  defaultValue: () => NodeSea.isSea(),
-});
+export const IsExecutable = Context.Reference<boolean>(
+  "@zerostudio/shared/HostProcess/IsExecutable",
+  {
+    defaultValue: () => NodeSea.isSea(),
+  },
+);
 
 export class HostnameLookupError extends Schema.TaggedError<HostnameLookupError>()(
   "HostnameLookupError",
@@ -170,8 +179,11 @@ export const TunnelAddresses = Context.Reference<Effect.Effect<ReadonlySet<strin
   },
 );
 
-export const UserId = Context.Reference<number | undefined>("@zerostudio/shared/HostProcess/UserId", {
-  defaultValue: () => process.getuid?.(),
-});
+export const UserId = Context.Reference<number | undefined>(
+  "@zerostudio/shared/HostProcess/UserId",
+  {
+    defaultValue: () => process.getuid?.(),
+  },
+);
 
 export const isWindows = Effect.map(Platform, (platform) => platform === "win32");

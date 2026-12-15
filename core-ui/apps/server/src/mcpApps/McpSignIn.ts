@@ -93,7 +93,7 @@ export class McpSignIn extends Context.Service<
       readonly config: McpServerConfig | null;
     }) => Effect.Effect<ServerSettingsValue, ServerSettingsError | ProviderMcpSignInError>;
   }
->()("t3/mcpApps/McpSignIn") {}
+>()("zero/mcpApps/McpSignIn") {}
 
 /** How long a server may take to say whether it takes a sign-in before the page shows none. */
 const GATEWAY_STATUS_WAIT = "10 seconds";
@@ -169,7 +169,7 @@ const make = Effect.gen(function* () {
    * Who runs each sign-in, fixed when it starts, so completion can't switch owners. Each start
    * stores a new entry, so a completion clears only its own, never a newer attempt's.
    */
-  const owners = new Map<string, { readonly owner: "t3" | "agent" }>();
+  const owners = new Map<string, { readonly owner: "zero" | "agent" }>();
   const ownerKey = (input: ProviderMcpSignInStartInput) =>
     `${input.threadId}\u0000${input.providerThreadId}\u0000${input.server}`;
 
@@ -326,7 +326,7 @@ const make = Effect.gen(function* () {
       if (target !== undefined) {
         const started = yield* target.oauth.start(target.server).pipe(Effect.result);
         if (started._tag === "Success") {
-          owners.set(key, { owner: "t3" });
+          owners.set(key, { owner: "zero" });
           return { authorizationUrl: started.success.authorizationUrl, signedInAt: null };
         }
         // T3 refused where the server sends its sign-in: nothing else may sign it in either.
@@ -409,7 +409,7 @@ const make = Effect.gen(function* () {
       const forget = () => {
         if (owners.get(key) === attempt) owners.delete(key);
       };
-      if (attempt?.owner === "t3") {
+      if (attempt?.owner === "zero") {
         // Labs, the provider instance and the server must all still route through T3.
         const target = yield* gatewayTarget(input);
         if (target === undefined) {

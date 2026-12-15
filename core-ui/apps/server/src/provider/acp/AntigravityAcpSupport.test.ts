@@ -593,7 +593,7 @@ describe("readAntigravityProfileMcpNames", () => {
         );
         const logs = yield* fs.makeTempDirectoryScoped({ prefix: "t3-ag-profile-mcp-" });
         const requestLog = path.join(logs, "requests.ndjson");
-        const t3 = { name: "zerostudio", command: "t3", args: [], env: [] };
+        const t3 = { name: "zerostudio", command: "zero", args: [], env: [] };
         const echoes = { name: "echoes", command: "node", args: ["echoes.mjs"], env: [] };
         const other = { name: "other", command: "node", args: ["other.mjs"], env: [] };
         const runtime = yield* makeAntigravityAcpRuntime({

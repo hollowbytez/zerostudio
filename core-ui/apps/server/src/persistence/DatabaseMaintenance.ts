@@ -153,7 +153,7 @@ type ReclaimRequest = {
 
 // Only the server run that accepted the request may act on it. A crash drops the request.
 export const ReclaimOnExit = Context.Reference<Deferred.Deferred<ReclaimRequest> | null>(
-  "t3/persistence/DatabaseMaintenance/ReclaimOnExit",
+  "zero/persistence/DatabaseMaintenance/ReclaimOnExit",
   { defaultValue: () => null },
 );
 
@@ -207,7 +207,7 @@ export class DatabaseMaintenance extends Context.Service<
       | LegacyDatabaseHasUnmigratedRecordsError
     >;
   }
->()("t3/persistence/DatabaseMaintenance") {}
+>()("zero/persistence/DatabaseMaintenance") {}
 
 const isDomainError = Schema.is(
   Schema.Union([

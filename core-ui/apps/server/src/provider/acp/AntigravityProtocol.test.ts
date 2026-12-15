@@ -27,7 +27,10 @@ import {
 } from "@zerostudio/provider-acp/server/runtimeModel";
 import { acpToolCallDiffPatch } from "@zerostudio/provider-acp/server/adapter";
 import { acpChangedPathsOfToolCall } from "@zerostudio/provider-acp/server/clientPolicy";
-import { MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH, toolOutputImages } from "@zerostudio/shared/toolOutput";
+import {
+  MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
+  toolOutputImages,
+} from "@zerostudio/shared/toolOutput";
 
 const isSessionNotification = Schema.is(AcpWireSchema.SessionNotification);
 

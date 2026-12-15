@@ -25,7 +25,9 @@ import packageJson from "../package.json" with { type: "json" };
 // Unlike __ZEROSTUDIO_BUILD_CHANNEL__, this is not the sign-in page's latest/nightly channel.
 declare const __ZEROSTUDIO_TELEMETRY_CHANNEL__: ReleaseChannel | undefined;
 export const telemetryChannel: ReleaseChannel =
-  typeof __ZEROSTUDIO_TELEMETRY_CHANNEL__ === "undefined" ? "dev" : __ZEROSTUDIO_TELEMETRY_CHANNEL__;
+  typeof __ZEROSTUDIO_TELEMETRY_CHANNEL__ === "undefined"
+    ? "dev"
+    : __ZEROSTUDIO_TELEMETRY_CHANNEL__;
 
 export const DEFAULT_PORT = 3773;
 
@@ -113,7 +115,7 @@ export class ServerConfig extends Context.Service<
     readonly tailscaleServeEnabled: boolean;
     readonly tailscaleServePort: number;
   }
->()("t3/config/ServerConfig") {
+>()("zero/config/ServerConfig") {
   static readonly layerTest = (
     cwd: string,
     baseDirOrPrefix: string | { readonly prefix: string },

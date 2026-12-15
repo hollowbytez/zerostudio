@@ -5,7 +5,10 @@ import {
   type SupervisorConnectionState,
 } from "@zerostudio/client-runtime/connection";
 import type { EnvironmentCatalogState } from "@zerostudio/client-runtime/state/connections";
-import { EMPTY_SHELL_STATE, type EnvironmentShellState } from "@zerostudio/client-runtime/state/shell";
+import {
+  EMPTY_SHELL_STATE,
+  type EnvironmentShellState,
+} from "@zerostudio/client-runtime/state/shell";
 import { EnvironmentId } from "@zerostudio/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";

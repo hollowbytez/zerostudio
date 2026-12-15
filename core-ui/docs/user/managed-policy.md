@@ -35,11 +35,11 @@ A managed policy lets an administrator set defaults, lock settings, and restrict
 
 Use **one** source per machine (having both a native policy and a policy file prevents ZeroStudio from starting):
 
-| OS          | Native policy                                                                     | Policy file (admin-writable only)                 |
-| ----------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
-| **macOS**   | Device configuration profile for `com.hollowbytez.zerostudio`                             | `/Library/Application Support/ZeroStudio/policy.json` |
+| OS          | Native policy                                                                            | Policy file (admin-writable only)                     |
+| ----------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| **macOS**   | Device configuration profile for `com.hollowbytez.zerostudio`                            | `/Library/Application Support/ZeroStudio/policy.json` |
 | **Windows** | GPO template or `Policy` (`REG_SZ`) under `HKLM\SOFTWARE\Policies\ZeroStudio\ZeroStudio` | `C:\Program Files\ZeroStudio\policy.json`             |
-| **Linux**   | —                                                                                 | `/etc/zerostudio/policy.json`                         |
+| **Linux**   | —                                                                                        | `/etc/zerostudio/policy.json`                         |
 
 - **macOS profile**: Generate `macos/zerostudio.mobileconfig` with `zero policy templates <dir> --policy policy.json` (or `plutil -convert xml1 -o com.hollowbytez.zerostudio.plist policy.json`). Deploy as a single device profile (profiles cannot represent `null`; use a policy file if needed).
 - **Windows GPO**: Generate `windows/zerostudio.admx` and `windows/en-US/zerostudio.adml` with `zero policy templates <dir>`, import into `PolicyDefinitions`/Intune under **Computer Configuration → Administrative Templates → ZeroStudio**, set **Organization**, run `gpupdate /target:computer /force`, and restart ZeroStudio.

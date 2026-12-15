@@ -293,7 +293,8 @@ describe("DesktopLinuxUrlHandler", () => {
           module: "FileSystem",
           method: "writeFileString",
           description: "read-only filesystem",
-          pathOrDescriptor: "/home/alice/.local/share/applications/com.hollowbytez.zerostudio.desktop",
+          pathOrDescriptor:
+            "/home/alice/.local/share/applications/com.hollowbytez.zerostudio.desktop",
         }),
       });
 

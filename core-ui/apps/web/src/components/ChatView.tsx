@@ -455,7 +455,10 @@ import type { RightPanelTabsHandle } from "./RightPanelTabs";
 import { useDraftEnvironmentRouting } from "./chat/useDraftEnvironmentRouting";
 import { branchMismatchBannerItem, extensionStatusBannerItem } from "./chat/ThreadActivityBanners";
 import { ThreadNow, ThreadSyncStatus } from "./chat/ThreadNow";
-import { threadRuntimeIsActive, type ThreadStructure } from "@zerostudio/client-runtime/state/shell";
+import {
+  threadRuntimeIsActive,
+  type ThreadStructure,
+} from "@zerostudio/client-runtime/state/shell";
 import { resolveUnstartedThreadModelSelection } from "@zerostudio/client-runtime/state/unstarted-thread-model";
 import { useDelayedStatus } from "../hooks/useDelayedStatus";
 import { useTimelineFollow } from "./chat/useTimelineFollow";

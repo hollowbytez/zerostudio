@@ -79,7 +79,7 @@ it.effect.each([
     expect(calls).toHaveLength(1);
     expect(calls[0]).toMatchObject({
       command: expect.stringMatching(/[/\\]npm(?:\.cmd)?$/i),
-      args: ["view", "--global", "--json", `t3@${fixture.spec}`, "version", "zerostudio"],
+      args: ["view", "--global", "--json", `zero@${fixture.spec}`, "version", "zerostudio"],
       maxOutputBytes: 256 * 1024,
     });
     yield* TestClock.adjust("1 minute");

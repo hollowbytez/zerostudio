@@ -647,7 +647,9 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
         privateNetworkOnly: true,
       });
       // `service.env` reaches the server as its environment.
-      expect(yield* resolveHost({ connected: true, env: { ZEROSTUDIO_HOST: "127.0.0.1" } })).toEqual({
+      expect(
+        yield* resolveHost({ connected: true, env: { ZEROSTUDIO_HOST: "127.0.0.1" } }),
+      ).toEqual({
         host: "127.0.0.1",
         privateNetworkOnly: undefined,
       });

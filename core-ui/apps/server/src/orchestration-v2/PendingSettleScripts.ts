@@ -30,7 +30,7 @@ export class PendingSettleScripts extends Context.Service<
     /** Clears the queued script once it started or has nothing left to run. */
     readonly settle: (threadId: ThreadId, settledAt: DateTime.Utc) => Effect.Effect<void>;
   }
->()("t3/orchestration-v2/PendingSettleScripts") {}
+>()("zero/orchestration-v2/PendingSettleScripts") {}
 
 const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

@@ -128,12 +128,30 @@ pub fn spawn_server(cfg: &EngineConfig) -> std::io::Result<Child> {
 pub fn wait_for_port(port: u16, timeout: Duration) -> bool {
     let start = Instant::now();
     while start.elapsed() < timeout {
-        if TcpStream::connect(("127.0.0.1", port)).is_ok() {
+        if http_health_ok(port) {
             return true;
         }
-        std::thread::sleep(Duration::from_millis(200));
+        std::thread::sleep(Duration::from_millis(500));
     }
     false
+}
+
+fn http_health_ok(port: u16) -> bool {
+    let Ok(mut stream) = TcpStream::connect(("127.0.0.1", port)) else {
+        return false;
+    };
+    let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
+    if stream
+        .write_all(b"GET /health HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n")
+        .is_err()
+    {
+        return false;
+    }
+    let mut buf = [0u8; 512];
+    match stream.read(&mut buf) {
+        Ok(n) => String::from_utf8_lossy(&buf[..n]).contains("200"),
+        Err(_) => false,
+    }
 }
 
 pub fn pid_alive(pid: u32) -> bool {
@@ -303,6 +321,9 @@ fn proxy_request(cfg: &EngineConfig, header_text: &str, body: &[u8]) -> std::io:
     let mut out: Vec<u8> = Vec::new();
     out.extend_from_slice(format!("{first_line}\r\n").as_bytes());
     for line in header_text.lines().skip(1) {
+        if line.is_empty() {
+            continue;
+        }
         let lower = line.to_lowercase();
         if lower.starts_with("host:") || lower.starts_with("content-length:") || lower.starts_with("connection:") {
             continue;

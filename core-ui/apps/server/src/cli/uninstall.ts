@@ -138,13 +138,15 @@ const findUnrecordedLaunchers = Effect.fn("cli.uninstall.find_unrecorded_launche
   const home = yield* HostProcess.HomeDirectory;
   const candidates = [
     // Resolved as `zero install` resolves it.
-    path.resolve(environment["ZEROSTUDIO_INSTALL_BIN_DIR"]?.trim() || path.join(home, ".local", "bin")),
+    path.resolve(
+      environment["ZEROSTUDIO_INSTALL_BIN_DIR"]?.trim() || path.join(home, ".local", "bin"),
+    ),
     // A relative PATH entry names a different folder in every working directory.
     ...(environment["PATH"] ?? environment["Path"] ?? "")
       .split(platform === "win32" ? ";" : ":")
       .filter((directory) => path.isAbsolute(directory)),
   ]
-    .map((directory) => path.join(directory, platform === "win32" ? "t3.cmd" : "t3"))
+    .map((directory) => path.join(directory, platform === "win32" ? "zero.cmd" : "zero"))
     // A version's own entry on PATH goes with the runtime directory.
     .filter((candidate) => !launcherOwnsVersionsDir(path, versionsDir, candidate));
   const owned: Array<string> = [];

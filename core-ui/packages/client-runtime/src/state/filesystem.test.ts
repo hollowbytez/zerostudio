@@ -63,7 +63,7 @@ describe("filesystem browse model", () => {
     expect(getFilesystemBrowsePath("~/projects/t3")).toEqual({
       isBrowsing: true,
       directoryPath: "~/projects/",
-      filterQuery: "t3",
+      filterQuery: "zero",
       parentPath: "~/",
       canBrowseUp: true,
     });
@@ -104,7 +104,9 @@ describe("filesystem browse model", () => {
     });
     expect(getFilesystemBrowseTabCompletion([], "x")).toBeNull();
     // The list also shows substring and fuzzy matches; Tab completes only the typed name.
-    expect(getFilesystemBrowseTabCompletion([entry("zerostudio"), entry("my-zerostudio")], "t3")).toEqual({
+    expect(
+      getFilesystemBrowseTabCompletion([entry("zerostudio"), entry("my-zerostudio")], "zero"),
+    ).toEqual({
       name: "zerostudio",
       isComplete: true,
     });
@@ -186,10 +188,12 @@ describe("browse navigation", () => {
 });
 
 describe("browse entry filtering", () => {
-  const entries = ["my-zerostudio", "zerostudio", "cotton", "ZeroStudio-old", ".t3", "docs"].map((name) => ({
-    name,
-    fullPath: `~/code/${name}`,
-  }));
+  const entries = ["my-zerostudio", "zerostudio", "cotton", "ZeroStudio-old", ".t3", "docs"].map(
+    (name) => ({
+      name,
+      fullPath: `~/code/${name}`,
+    }),
+  );
   const names = (query: string) =>
     filterFilesystemBrowseEntries(entries, query).visibleEntries.map((entry) => entry.name);
 

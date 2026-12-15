@@ -597,7 +597,9 @@ export default defineConfig({
       },
       {
         files: ["packages/client-runtime/src/state/**", "apps/{web,mobile,desktop}/src/**"],
-        rules: { "zerostudio/no-rpc-permission-bypass": ["error", { allowRawClientAccess: false }] },
+        rules: {
+          "zerostudio/no-rpc-permission-bypass": ["error", { allowRawClientAccess: false }],
+        },
       },
       {
         files: [
@@ -935,7 +937,10 @@ export default defineConfig({
           "apps/mobile/src/native/useEnrichedLinkVariants.ts",
         ],
         rules: {
-          "zerostudio/no-mobile-uniwind-theme-escape-hatches": ["error", { allowUniwindTheme: true }],
+          "zerostudio/no-mobile-uniwind-theme-escape-hatches": [
+            "error",
+            { allowUniwindTheme: true },
+          ],
         },
       },
     ],

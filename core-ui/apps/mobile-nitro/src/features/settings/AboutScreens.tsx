@@ -625,7 +625,9 @@ export function DiagnosticsScreen() {
           onPress={() => {
             setSharingCrash(true);
             const bytes = new TextEncoder().encode(crashReportText());
-            void shareFile(bytes, "zerostudio-crash-report.txt").finally(() => setSharingCrash(false));
+            void shareFile(bytes, "zerostudio-crash-report.txt").finally(() =>
+              setSharingCrash(false),
+            );
           }}
         />
         {records.length > 0 ? (

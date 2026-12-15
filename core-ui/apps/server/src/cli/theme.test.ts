@@ -46,7 +46,8 @@ const runCliIn = (cwd: string, args: ReadonlyArray<string>) =>
     (previous) => Effect.sync(() => process.chdir(previous)),
   );
 
-const makeBaseDir = () => NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "zerostudio-theme-cli-"));
+const makeBaseDir = () =>
+  NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "zerostudio-theme-cli-"));
 
 const settingsPathFor = (baseDir: string) => NodePath.join(baseDir, "userdata", "settings.json");
 

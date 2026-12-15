@@ -121,7 +121,9 @@ describe("resolveProviderProbeTimeoutMs", () => {
     expect(resolveProviderProbeTimeoutMs(provider, 25000, { [key]: "60000" })).toBe(60000);
     expect(resolveProviderProbeTimeoutMs(provider, 25000, { [key]: "1000" })).toBe(25000);
     expect(
-      resolveProviderProbeTimeoutMs(provider, 25000, { ZEROSTUDIO_OTHER_PROBE_TIMEOUT_MS: "60000" }),
+      resolveProviderProbeTimeoutMs(provider, 25000, {
+        ZEROSTUDIO_OTHER_PROBE_TIMEOUT_MS: "60000",
+      }),
     ).toBe(25000);
   });
 });

@@ -9,7 +9,11 @@ import {
   createPeerLinkEnvironmentAtoms,
   linkThroughRoutes,
 } from "@zerostudio/client-runtime/state/peerLinks";
-import { AuthAccessReadScope, AuthAccessWriteScope, type EnvironmentId } from "@zerostudio/contracts";
+import {
+  AuthAccessReadScope,
+  AuthAccessWriteScope,
+  type EnvironmentId,
+} from "@zerostudio/contracts";
 import * as DateTime from "effect/DateTime";
 import { Atom } from "effect/reactivity";
 import { useContext, useEffect, useEffectEvent } from "react";

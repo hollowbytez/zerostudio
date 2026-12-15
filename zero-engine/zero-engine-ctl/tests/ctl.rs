@@ -28,7 +28,7 @@ fn synthetic_gguf(dir: &Path) -> PathBuf {
         v
     });
     kv(&mut buf, "general.parameter_count", 10, &1_000_000_000u64.to_le_bytes());
-    kv(&mut buf, "general.file_type", 4, &12u32.to_le_bytes());
+    kv(&mut buf, "general.file_type", 4, &15u32.to_le_bytes());
     kv(&mut buf, "llama.context_length", 4, &32768u32.to_le_bytes());
     kv(&mut buf, "llama.embedding_length", 4, &2048u32.to_le_bytes());
     kv(&mut buf, "llama.block_count", 4, &24u32.to_le_bytes());
@@ -51,7 +51,7 @@ fn inspect_synthetic_and_generate_config() {
     let model = synthetic_gguf(&dir);
     let info = gguf_inspect::inspect_path(&model).unwrap();
     assert_eq!(info.architecture.as_deref(), Some("llama"));
-    assert_eq!(info.file_type_label.as_deref(), Some("Q4_K"));
+    assert_eq!(info.file_type_label.as_deref(), Some("Q4_K_M"));
     assert!(info.has_chat_template);
     let host = gguf_inspect::probe_host();
     let cfg = gguf_inspect::generate_config(&info, &host);

@@ -172,7 +172,9 @@ export const MCP_APPS: readonly McpApp[] = [
       ],
     },
     steps: [
-      msg("Add zerostudio under mcp_servers in ~/.hermes/config.yaml, with the URL and auth: oauth."),
+      msg(
+        "Add zerostudio under mcp_servers in ~/.hermes/config.yaml, with the URL and auth: oauth.",
+      ),
       msg("Run hermes mcp login zerostudio."),
     ],
     note: msg("On a remote host, paste the final URL back when asked."),

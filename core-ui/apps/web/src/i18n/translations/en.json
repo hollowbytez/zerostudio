@@ -2740,7 +2740,13 @@
     ["host"],
     ", open Settings > Sharing & access and approve this device."
   ],
-  "f3e316ff9ac84c8f": ["Or run `zero auth connect-device approve ", ["code"], "` on ", ["host"], "."],
+  "f3e316ff9ac84c8f": [
+    "Or run `zero auth connect-device approve ",
+    ["code"],
+    "` on ",
+    ["host"],
+    "."
+  ],
   "2cdb53a074eaf3e2": ["Update ZeroStudio on ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Turn on automatic date and time on this device and on ",
@@ -7241,14 +7247,14 @@
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "zero"
     },
     ". If",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "zero"
     },
     " is not found after installing, add the folder the installer names to your PATH."
   ],
@@ -13130,7 +13136,7 @@
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "zero"
     },
     "."
   ],
@@ -13139,7 +13145,7 @@
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "zero"
     },
     " from any terminal. Adds one line to",
     " ",

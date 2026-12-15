@@ -5,7 +5,8 @@ import * as NodePath from "node:path";
 import * as NodeUtil from "node:util";
 
 // Both Linux release jobs build on Ubuntu 24.04; this is a build ceiling, not a distro support promise.
-const GLIBC_BUILD_CEILING = "2.39";
+// Local builds on newer distros can raise it with ZEROSTUDIO_GLIBC_CEILING (for example 2.44).
+const GLIBC_BUILD_CEILING = process.env.ZEROSTUDIO_GLIBC_CEILING ?? "2.39";
 const readelf = NodeUtil.promisify(NodeChildProcess.execFile);
 
 function compareVersions(left: string, right: string): number {

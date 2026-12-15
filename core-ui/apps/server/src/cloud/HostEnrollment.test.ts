@@ -3,7 +3,11 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
 import type { EnvironmentId } from "@zerostudio/contracts";
 import type { RelayHostRequestStatus } from "@zerostudio/contracts/relay";
-import { decodeRelayJwt, RELAY_HOST_REQUEST_TYP, verifyRelayJwt } from "@zerostudio/shared/relayJwt";
+import {
+  decodeRelayJwt,
+  RELAY_HOST_REQUEST_TYP,
+  verifyRelayJwt,
+} from "@zerostudio/shared/relayJwt";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";

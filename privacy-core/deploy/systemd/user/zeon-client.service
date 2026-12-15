@@ -1,0 +1,20 @@
+[Unit]
+Description=Zeon local client attestation probe
+After=zeon-worker.service
+Wants=zeon-worker.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=-%h/.config/zeon/client.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONPATH=%h/Documents/ZeonEncryption/worker-ram/src:%h/Documents/ZeonEncryption/crypto-core/src
+ExecStart=/usr/bin/python3 -B -m zeon_worker.client --host 127.0.0.1 --port 17431 --client-config %h/.config/zeon/client-config.json --client-vault %h/.config/zeon/client.vault --vault-password-file %h/.config/zeon/client-password.bin --job-context-file %h/.config/zeon/job.json
+NoNewPrivileges=true
+PrivateTmp=true
+LockPersonality=true
+RestrictRealtime=true
+LimitCORE=0
+UMask=0077
+
+[Install]
+WantedBy=default.target

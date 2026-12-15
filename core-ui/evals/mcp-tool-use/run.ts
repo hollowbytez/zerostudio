@@ -649,7 +649,7 @@ const claudeQueryOptions = (
     nativeThreadId: "mcp-tool-use-eval",
     resume: false,
     cwd: null,
-    mcpServers: { "zerostudio": { type: "http", url: "http://127.0.0.1/mcp" } },
+    mcpServers: { zerostudio: { type: "http", url: "http://127.0.0.1/mcp" } },
     agentFeedback,
     deviceToolsAvailable: device,
     browserToolsAvailable: browser,

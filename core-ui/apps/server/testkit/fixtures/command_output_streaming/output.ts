@@ -1,6 +1,9 @@
 import { assert } from "@effect/vitest";
 import type { ProviderReplayTranscript } from "@zerostudio/contracts";
-import { normalizeTerminalOutput, terminalOutputPlainText } from "@zerostudio/shared/terminalOutput";
+import {
+  normalizeTerminalOutput,
+  terminalOutputPlainText,
+} from "@zerostudio/shared/terminalOutput";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {

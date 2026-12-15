@@ -2503,12 +2503,12 @@ describe("AcpAdapter", () => {
           "structured-search-single-file",
           {
             rawInput: { pattern: "name", path: "package.json" },
-            rawOutput: '2:  "name": "t3",\n3:  "version": "0.0.0",\n',
+            rawOutput: '2:  "name": "zero",\n3:  "version": "0.0.0",\n',
           },
           {
             pattern: "name",
             results: [
-              { fileName: "package.json", line: 2, preview: '  "name": "t3",' },
+              { fileName: "package.json", line: 2, preview: '  "name": "zero",' },
               { fileName: "package.json", line: 3, preview: '  "version": "0.0.0",' },
             ],
           },
@@ -3505,7 +3505,7 @@ describe("AcpAdapter", () => {
           name: "zerostudio",
           command: process.execPath,
           args: [
-            process.argv[1] === undefined ? "t3" : NodePath.resolve(process.argv[1]),
+            process.argv[1] === undefined ? "zero" : NodePath.resolve(process.argv[1]),
             "acp-mcp-bridge",
           ],
           env: [

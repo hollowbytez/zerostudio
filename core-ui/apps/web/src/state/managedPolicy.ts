@@ -1,4 +1,8 @@
-import type { EnvironmentId, ManagedPolicySummary, ProviderDriverKind } from "@zerostudio/contracts";
+import type {
+  EnvironmentId,
+  ManagedPolicySummary,
+  ProviderDriverKind,
+} from "@zerostudio/contracts";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../i18n/messages";

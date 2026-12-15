@@ -7,7 +7,10 @@ import {
   ThreadId,
   TurnItemId,
 } from "@zerostudio/contracts";
-import { searchableMessageSegments, searchablePlanSegments } from "@zerostudio/shared/threadFindText";
+import {
+  searchableMessageSegments,
+  searchablePlanSegments,
+} from "@zerostudio/shared/threadFindText";
 import {
   countThreadSearchOccurrences,
   findThreadSearchOccurrences,

@@ -5,7 +5,10 @@ import * as Scope from "effect/Scope";
 import { HttpClient } from "effect/http";
 import { OtlpExporter, OtlpSerialization } from "effect/observability";
 
-import { settleAsyncResult, squashAtomCommandFailure } from "@zerostudio/client-runtime/state/runtime";
+import {
+  settleAsyncResult,
+  squashAtomCommandFailure,
+} from "@zerostudio/client-runtime/state/runtime";
 import { safeErrorLogAttributes } from "@zerostudio/client-runtime/errors";
 import { resolvePrimaryEnvironmentHttpUrl } from "../environments/primary";
 import { releaseChannelOf, releaseResourceAttributes } from "@zerostudio/shared/releaseResource";

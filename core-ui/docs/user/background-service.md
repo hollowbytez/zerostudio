@@ -6,8 +6,8 @@ Run ZeroStudio as a background user service on Linux, macOS, or Windows so your 
 
 Install the `zero` CLI first ([Command line](./install.md#command-line)), then run these commands on the host machine:
 
-| Task                                    | Command                                                   |
-| --------------------------------------- | --------------------------------------------------------- |
+| Task                                    | Command                                                     |
+| --------------------------------------- | ----------------------------------------------------------- |
 | Set up access from other devices        | `zero up`                                                   |
 | Check how other devices reach it        | `zero status`                                               |
 | Install and start (or repair)           | `zero service install`                                      |
@@ -76,13 +76,13 @@ offered and a swipe hides the pill for an hour.
 
 Run `zero service status` on the host to see the log path and health checks:
 
-| Status                                 | Fix                                                                                                                                             |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Status                                 | Fix                                                                                                                                                |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `linger-disabled`                      | Run `sudo loginctl enable-linger "$(id -un)"` (or `ssh -t your-server '...'`), then retry setup as your normal user. Never run ZeroStudio as root. |
-| `linger-unavailable`                   | Check `loginctl show-user "$(id -un)" --property=Linger` and verify `systemd-logind`.                                                           |
-| `user-manager-unavailable`             | Run `systemctl --user status` in a login session to verify systemd user support.                                                                |
-| `service-disabled` / `service-stopped` | Check the log and `systemctl --user status zerostudio.service`, then run `zero service install`.                                                      |
-| `restart-pending`                      | Run `zero service restart` to switch to the newly installed version.                                                                              |
+| `linger-unavailable`                   | Check `loginctl show-user "$(id -un)" --property=Linger` and verify `systemd-logind`.                                                              |
+| `user-manager-unavailable`             | Run `systemctl --user status` in a login session to verify systemd user support.                                                                   |
+| `service-disabled` / `service-stopped` | Check the log and `systemctl --user status zerostudio.service`, then run `zero service install`.                                                   |
+| `restart-pending`                      | Run `zero service restart` to switch to the newly installed version.                                                                               |
 
 For ZeroStudio issues, see [ZeroStudio troubleshooting](./t3-connect-troubleshooting.md).
 

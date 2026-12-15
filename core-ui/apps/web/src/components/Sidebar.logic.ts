@@ -33,7 +33,10 @@ import {
   type ScopedProjectRef,
   type ScopedThreadRef,
 } from "@zerostudio/contracts";
-import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@zerostudio/contracts/settings";
+import type {
+  SidebarProjectSortOrder,
+  SidebarThreadSortOrder,
+} from "@zerostudio/contracts/settings";
 import type { AsyncResult } from "effect/reactivity";
 import {
   effectiveSnoozed,

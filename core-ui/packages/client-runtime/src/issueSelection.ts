@@ -1,4 +1,8 @@
-import type { IssueAssigneeCandidate, IssueDetail, IssueLabelCandidate } from "@zerostudio/contracts";
+import type {
+  IssueAssigneeCandidate,
+  IssueDetail,
+  IssueLabelCandidate,
+} from "@zerostudio/contracts";
 import { foldSearchText } from "@zerostudio/shared/path";
 
 import { selectionChanges, type SelectionDraft } from "./pullRequestSelection.ts";

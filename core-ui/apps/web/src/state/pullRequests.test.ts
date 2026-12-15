@@ -220,7 +220,9 @@ describe("pull request list answers across a reload", () => {
           detail: null,
         },
       ],
-      errors: [{ projectId: ProjectId.make("project-1"), projectTitle: "zerostudio", message: "boom" }],
+      errors: [
+        { projectId: ProjectId.make("project-1"), projectTitle: "zerostudio", message: "boom" },
+      ],
       truncated: true,
       nextCursors: { "pingdotgg/zerostudio": "cursor-1" },
     }) as PullRequestListResult;

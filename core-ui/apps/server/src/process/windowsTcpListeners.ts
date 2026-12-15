@@ -29,7 +29,7 @@ export interface WindowsTcpListener {
 
 /** Lazily loads `ffi-rs` and opens iphlpapi.dll on first use; returns null if unavailable. */
 export const NativeBinding = Context.Reference<typeof import("ffi-rs") | null>(
-  "t3/process/windowsTcpListeners/NativeBinding",
+  "zero/process/windowsTcpListeners/NativeBinding",
   {
     defaultValue: () => {
       try {

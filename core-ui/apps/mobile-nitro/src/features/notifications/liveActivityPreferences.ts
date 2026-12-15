@@ -15,7 +15,10 @@ import {
   EnvironmentHttpUnauthorizedError,
   type EnvironmentId,
 } from "@zerostudio/contracts";
-import { RelayOkResponse, type RelayManagedEndpointProviderKind } from "@zerostudio/contracts/relay";
+import {
+  RelayOkResponse,
+  type RelayManagedEndpointProviderKind,
+} from "@zerostudio/contracts/relay";
 import type { HttpClientResponse } from "effect/http";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";

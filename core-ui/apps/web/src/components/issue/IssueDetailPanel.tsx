@@ -1,5 +1,8 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { issueEventSentence, issueWriteAccess } from "@zerostudio/client-runtime/issue-presentation";
+import {
+  issueEventSentence,
+  issueWriteAccess,
+} from "@zerostudio/client-runtime/issue-presentation";
 import { createIssueCommentPager } from "@zerostudio/client-runtime/state/issues";
 import {
   issueAssigneeHeld,
@@ -13,7 +16,10 @@ import {
   noIssuePicks,
 } from "@zerostudio/client-runtime/issue-selection";
 import { isSelected, toggleSelection } from "@zerostudio/client-runtime/pull-request-selection";
-import { executeAtomQuery, squashAtomCommandFailure } from "@zerostudio/client-runtime/state/runtime";
+import {
+  executeAtomQuery,
+  squashAtomCommandFailure,
+} from "@zerostudio/client-runtime/state/runtime";
 import type {
   EnvironmentId,
   IssueAssigneeCandidate,

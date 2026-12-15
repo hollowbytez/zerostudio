@@ -214,9 +214,9 @@ describe("headlessServeOutput", () => {
               address: NetAddress.inetAddressFromIpStringUnsafe("127.0.0.1", 3773),
             }),
             Layer.mock(DirectEndpoints.DirectEndpoints)({}),
-            ServerConfig.layerTest(process.cwd(), { prefix: "zerostudio-startup-access-test-" }).pipe(
-              Layer.provide(NodeServices.layer),
-            ),
+            ServerConfig.layerTest(process.cwd(), {
+              prefix: "zerostudio-startup-access-test-",
+            }).pipe(Layer.provide(NodeServices.layer)),
           ),
         ),
       );

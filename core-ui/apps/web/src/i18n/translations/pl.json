@@ -8124,14 +8124,14 @@
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "zero"
     },
     ". Jeśli",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "zero"
     },
     " nie zostanie znalezione po instalacji, dodaj folder wskazany przez instalator do PATH."
   ],
@@ -14481,7 +14481,7 @@
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "zero"
     },
     "."
   ],
@@ -14490,7 +14490,7 @@
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "zero"
     },
     " z dowolnego terminala. Dodaje jedną linię do",
     " ",
@@ -14662,13 +14662,21 @@
       "count",
       "plural",
       {
-        "few": ["ZeroStudio usunęło ", ["count"], " ukryte znaki. Przeczytaj prompt przed wysłaniem."],
+        "few": [
+          "ZeroStudio usunęło ",
+          ["count"],
+          " ukryte znaki. Przeczytaj prompt przed wysłaniem."
+        ],
         "many": [
           "ZeroStudio usunęło ",
           ["count"],
           " ukrytych znaków. Przeczytaj prompt przed wysłaniem."
         ],
-        "one": ["ZeroStudio usunęło ", ["count"], " ukryty znak. Przeczytaj prompt przed wysłaniem."],
+        "one": [
+          "ZeroStudio usunęło ",
+          ["count"],
+          " ukryty znak. Przeczytaj prompt przed wysłaniem."
+        ],
         "other": [
           "ZeroStudio usunęło ",
           ["count"],

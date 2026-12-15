@@ -2,7 +2,11 @@ import {
   formatProviderSubagentStatus,
   type ProviderSubagentStatus,
 } from "@zerostudio/client-runtime/state/thread-execution";
-import { isOrchestrationV2WorkActive, type EnvironmentId, type ThreadId } from "@zerostudio/contracts";
+import {
+  isOrchestrationV2WorkActive,
+  type EnvironmentId,
+  type ThreadId,
+} from "@zerostudio/contracts";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { MaskedView, Text, View } from "nitro-ui-renderer";

@@ -23,10 +23,7 @@ for f in README.md NOTICE THIRD_PARTY_LICENSES.md LEGAL.md UPSTREAM_VERSIONS.md 
   cp "$ZS/$f" "$STAGE/$f"
 done
 cp "$ZS/packaging/zerostudio.desktop" "$STAGE/zerostudio.desktop"
-BRAND="$ZS/privacy-core/../core-ui/assets/prod/zerostudio-black-web-icon-512x512.png"
-if [ -f /home/hollowbytez/Documents/ZeonEncryption/studio/assets/brand/icon-512x512.png ] && [ ! -f "$BRAND" ]; then
-  BRAND=/home/hollowbytez/Documents/ZeonEncryption/studio/assets/brand/icon-512x512.png
-fi
+BRAND="$ZS/core-ui/assets/prod/zerostudio-black-web-icon-512x512.png"
 cp "$BRAND" "$STAGE/icon-512x512.png"
 cp "$BRAND" "$STAGE/zerostudio.png"
 for d in crypto-core contracts worker-ram client-cachyos redteam-suite; do
@@ -99,7 +96,10 @@ out = os.path.join(dist, "zerostudio_0.1.16-1_amd64.deb")
 with open(out, "wb") as fh: fh.write(deb)
 print(f"deb package: {out} ({len(deb)} bytes)")
 PY
-if command -v curl >/dev/null 2>&1; then
+for artifact in "$ZS"/core-ui/release/ZeroStudio-*.AppImage "$ZS"/core-ui/release/ZeroStudio-*.deb; do
+  if [ -f "$artifact" ]; then cp "$artifact" "$DIST/"; echo "upstream desktop artifact: $DIST/$(basename "$artifact")"; fi
+done
+if ! ls "$DIST"/ZeroStudio-*.AppImage >/dev/null 2>&1 && command -v curl >/dev/null 2>&1; then
   TOOL=/tmp/opencode/appimagetool-x86_64.AppImage
   if [ ! -x "$TOOL" ]; then
     curl -fsSL -o "$TOOL" "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage" || true

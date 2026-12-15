@@ -1,16 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { useGT } from "gt-react";
+import { msg, T, useGT } from "gt-react";
 
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
+import { m } from "~/i18n/messages";
 import { HarnessSkillsDrawer } from "./HarnessSkillsDrawer";
 import { useHideModeState } from "./HideModeToggle";
-import {
-  resolvePrivacyBadge,
-  saveEnabledGpus,
-  type CloudGpuKind,
-} from "./zerostudioPrivacy";
+import { resolvePrivacyBadge, saveEnabledGpus, type CloudGpuKind } from "./zerostudioPrivacy";
 import {
   buildConfigToml,
   parseGgufHeader,
@@ -23,12 +20,12 @@ const BRIDGE_URL = "http://127.0.0.1:47831";
 const ENGINE_URL = "http://127.0.0.1:18080";
 
 const BYOK_PROVIDERS = [
-  { id: "openai", label: "OpenAI", hint: "GPT models via API key" },
-  { id: "anthropic", label: "Anthropic", hint: "Claude models via API key" },
-  { id: "gemini", label: "Google Gemini", hint: "Gemini models via API key" },
-  { id: "openrouter", label: "OpenRouter", hint: "Unified OpenAI-compatible gateway" },
-  { id: "nvidia-nim", label: "NVIDIA NIM", hint: "NVIDIA inference microservices" },
-  { id: "custom", label: "Custom endpoint", hint: "Any OpenAI-compatible endpoint" },
+  { id: "openai", label: msg("OpenAI"), hint: msg("GPT models via API key") },
+  { id: "anthropic", label: msg("Anthropic"), hint: msg("Claude models via API key") },
+  { id: "gemini", label: msg("Google Gemini"), hint: msg("Gemini models via API key") },
+  { id: "openrouter", label: msg("OpenRouter"), hint: msg("Unified OpenAI-compatible gateway") },
+  { id: "nvidia-nim", label: msg("NVIDIA NIM"), hint: msg("NVIDIA inference microservices") },
+  { id: "custom", label: msg("Custom endpoint"), hint: msg("Any OpenAI-compatible endpoint") },
 ] as const;
 
 function bytesToBase64(bytes: Uint8Array): string {
@@ -55,11 +52,7 @@ async function encryptSecret(passphrase: string, secret: string): Promise<string
     ["encrypt"],
   );
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const cipher = await crypto.subtle.encrypt(
-    { name: "AES-GCM", iv },
-    key,
-    encoder.encode(secret),
-  );
+  const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoder.encode(secret));
   return JSON.stringify({
     v: 1,
     kdf: "PBKDF2-SHA256",
@@ -95,14 +88,19 @@ function CloudGpuCard(props: {
   const gt = useGT();
   const [logs, setLogs] = useState("");
   const [status, setStatus] = useState("");
-  const pollRef = useRef<number | null>(null);
+  const pollRef = useRef<ReturnType<typeof globalThis.setInterval> | null>(null);
+  // oxlint-disable-next-line zerostudio/no-unreasoned-state-sync -- clears the log polling timer on unmount
   useEffect(() => {
     return () => {
       if (pollRef.current !== null) globalThis.clearInterval(pollRef.current);
     };
   }, []);
   const detectInfo =
-    props.id === "kaggle" ? props.detect?.kaggle : props.id === "colab" ? props.detect?.colab : undefined;
+    props.id === "kaggle"
+      ? props.detect?.kaggle
+      : props.id === "colab"
+        ? props.detect?.colab
+        : undefined;
   const fetchLogs = async () => {
     try {
       const res = await fetch(`${BRIDGE_URL}/providers/logs?provider=${props.id}`);
@@ -122,7 +120,9 @@ function CloudGpuCard(props: {
       void fetchLogs();
       pollRef.current = globalThis.setInterval(() => void fetchLogs(), 3000);
     } catch {
-      setStatus(gt`Harness bridge unreachable at ${BRIDGE_URL}. Start harness-bridge to launch sessions.`);
+      setStatus(
+        gt`Harness bridge unreachable at ${BRIDGE_URL}. Start harness-bridge to launch sessions.`,
+      );
     }
   };
   const stopSession = async () => {
@@ -158,8 +158,7 @@ function CloudGpuCard(props: {
       </div>
       {detectInfo ? (
         <p className="mt-2 text-xs text-muted-foreground">
-          CLI: {detectInfo.cli ?? gt`not found`} · {gt`Auth file`}:{" "}
-          {detectInfo.auth ? gt`present` : gt`missing`}
+          {gt`CLI ${{ cli: detectInfo.cli ?? gt`not found` }}, auth file ${{ auth: detectInfo.auth ? gt`present` : gt`missing` }}`}
         </p>
       ) : null}
       <div className="mt-3 flex flex-wrap gap-2">
@@ -211,8 +210,7 @@ function LocalByomCard() {
       const memGb =
         typeof (globalThis.navigator as Navigator & { deviceMemory?: number }).deviceMemory ===
         "number"
-          ? ((globalThis.navigator as Navigator & { deviceMemory?: number }).deviceMemory ??
-              8) *
+          ? ((globalThis.navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) *
             1024 *
             1024 *
             1024
@@ -327,17 +325,17 @@ function LocalByomCard() {
       {summary ? (
         <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
           <dt className="text-muted-foreground">{gt`Architecture`}</dt>
-          <dd>{summary.architecture ?? "—"}</dd>
+          <dd>{summary.architecture ?? gt`Unknown`}</dd>
           <dt className="text-muted-foreground">{gt`Parameters`}</dt>
-          <dd>{summary.parameterCount?.toLocaleString() ?? "—"}</dd>
+          <dd>{summary.parameterCount?.toLocaleString() ?? gt`Unknown`}</dd>
           <dt className="text-muted-foreground">{gt`Quant`}</dt>
-          <dd>{summary.fileTypeLabel ?? "—"}</dd>
+          <dd>{summary.fileTypeLabel ?? gt`Unknown`}</dd>
           <dt className="text-muted-foreground">{gt`Native context`}</dt>
-          <dd>{summary.contextLength?.toLocaleString() ?? "—"}</dd>
+          <dd>{summary.contextLength?.toLocaleString() ?? gt`Unknown`}</dd>
           <dt className="text-muted-foreground">{gt`Chat template`}</dt>
           <dd>{summary.hasChatTemplate ? gt`Present` : gt`Absent`}</dd>
           <dt className="text-muted-foreground">{gt`OOM risk`}</dt>
-          <dd>{tuning?.oomRisk ?? "—"}</dd>
+          <dd>{tuning?.oomRisk ?? gt`Unknown`}</dd>
         </dl>
       ) : null}
       {tuning ? (
@@ -350,9 +348,7 @@ function LocalByomCard() {
               max={16}
               className="mt-1 w-full"
               value={tuning.threads}
-              onChange={(e) =>
-                setTuning({ ...tuning, threads: Number(e.target.value) })
-              }
+              onChange={(e) => setTuning({ ...tuning, threads: Number(e.target.value) })}
             />
           </label>
           <label className="block">
@@ -364,9 +360,7 @@ function LocalByomCard() {
               step={1024}
               className="mt-1 w-full"
               value={tuning.ctxSize}
-              onChange={(e) =>
-                setTuning({ ...tuning, ctxSize: Number(e.target.value) })
-              }
+              onChange={(e) => setTuning({ ...tuning, ctxSize: Number(e.target.value) })}
             />
           </label>
           <label className="block">
@@ -377,9 +371,7 @@ function LocalByomCard() {
               max={Math.max(1, summary?.blockCount ?? 1)}
               className="mt-1 w-full"
               value={tuning.nGpuLayers}
-              onChange={(e) =>
-                setTuning({ ...tuning, nGpuLayers: Number(e.target.value) })
-              }
+              onChange={(e) => setTuning({ ...tuning, nGpuLayers: Number(e.target.value) })}
             />
             <span>{tuning.nGpuLayers}</span>
           </label>
@@ -436,20 +428,19 @@ function LocalByomCard() {
           </div>
           {engineStatus ? <p className="break-all text-muted-foreground">{engineStatus}</p> : null}
           <p className="text-muted-foreground">
-            {gt`Endpoint (OpenAI-compatible, loopback)`}:{" "}
-            <code>{ENGINE_URL}/v1</code>
+            {gt`Endpoint (OpenAI-compatible, loopback)`}: <code>{ENGINE_URL}/v1</code>
           </p>
         </div>
       ) : (
         <p className="mt-3 text-xs text-muted-foreground">
-          {gt`Missing a model file? ZeroStudio does not download weights — get one from an external source such as`}{" "}
+          {gt`Missing a model file? ZeroStudio does not download weights: get one from an external source such as`}{" "}
           <a
             className="underline"
             href="https://huggingface.co/models?other=gguf"
             target="_blank"
             rel="noreferrer noopener"
           >
-            Hugging Face
+            <T>Hugging Face</T>
           </a>{" "}
           {gt`and drop it above.`}
         </p>
@@ -461,7 +452,7 @@ function LocalByomCard() {
 export function ZeroStudioProvidersHub() {
   const gt = useGT();
   const { hideMode, setHideMode, enabledGpus } = useHideModeState();
-  const [gpus, setGpus] = useState<ReadonlyArray<CloudGpuKind>>(() => [...enabledGpus]);
+  const gpus = enabledGpus;
   const [passphrase, setPassphrase] = useState("");
   const [keys, setKeys] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState<Record<string, boolean>>(() =>
@@ -470,15 +461,8 @@ export function ZeroStudioProvidersHub() {
   const [detect, setDetect] = useState<ProviderDetect | null>(null);
   const [saveStatus, setSaveStatus] = useState("");
 
-  useEffect(() => {
-    setGpus([...enabledGpus]);
-  }, [enabledGpus]);
-
   const toggleGpu = (id: CloudGpuKind, enabled: boolean) => {
-    const next = enabled
-      ? Array.from(new Set([...gpus, id]))
-      : gpus.filter((g) => g !== id);
-    setGpus(next);
+    const next = enabled ? Array.from(new Set([...gpus, id])) : gpus.filter((g) => g !== id);
     saveEnabledGpus(next);
   };
 
@@ -577,21 +561,19 @@ export function ZeroStudioProvidersHub() {
           {BYOK_PROVIDERS.map((provider) => (
             <div key={provider.id} className="rounded-md border p-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-medium">{provider.label}</span>
+                <span className="text-sm font-medium">{m(provider.label)}</span>
                 {saved[provider.id] ? (
                   <Badge variant="success">{gt`Encrypted`}</Badge>
                 ) : (
                   <Badge variant="outline">{gt`No key`}</Badge>
                 )}
               </div>
-              <p className="mt-0.5 text-2xs text-muted-foreground">{provider.hint}</p>
+              <p className="mt-0.5 text-2xs text-muted-foreground">{m(provider.hint)}</p>
               <div className="mt-2 flex gap-2">
                 <Input
                   type="password"
                   value={keys[provider.id] ?? ""}
-                  onChange={(e) =>
-                    setKeys((prev) => ({ ...prev, [provider.id]: e.target.value }))
-                  }
+                  onChange={(e) => setKeys((prev) => ({ ...prev, [provider.id]: e.target.value }))}
                   placeholder={gt`API key`}
                 />
                 <Button size="sm" variant="outline" onClick={() => void saveKey(provider.id)}>

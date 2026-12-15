@@ -1,5 +1,9 @@
 import { thrownErrorMessage } from "@zerostudio/client-runtime/errors";
-import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@zerostudio/contracts";
+import type {
+  DesktopBridge,
+  DesktopUpdateChannel,
+  DesktopUpdateState,
+} from "@zerostudio/contracts";
 import { acceptsTrackSwitchRelease } from "@zerostudio/shared/cliRelease";
 import { msg } from "gt-react";
 

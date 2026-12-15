@@ -1,4 +1,8 @@
-import { foldSearchQuery, rankSearchItems, scoreSearchTerms } from "@zerostudio/shared/paletteSearch";
+import {
+  foldSearchQuery,
+  rankSearchItems,
+  scoreSearchTerms,
+} from "@zerostudio/shared/paletteSearch";
 import { msg, type Msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

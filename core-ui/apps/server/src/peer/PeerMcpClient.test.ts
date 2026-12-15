@@ -408,7 +408,11 @@ it.effect.each([
   {
     name: "a tunnel timeout on the tool request",
     answers: [200, 202, 524],
-    says: [/answered HTTP 524 instead of ZeroStudio/, /may still have run there/, /Retry a read once/],
+    says: [
+      /answered HTTP 524 instead of ZeroStudio/,
+      /may still have run there/,
+      /Retry a read once/,
+    ],
   },
 ] as const)("tells the agent what failed and whether to retry: $name", (failure) =>
   Effect.gen(function* () {

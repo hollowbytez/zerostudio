@@ -108,7 +108,10 @@ import {
   parseThreadLinkHref,
   threadLinkRefs,
 } from "@zerostudio/shared/threadLinks";
-import { PROMPT_LINK_MAX_PROMPT_LENGTH, sanitizeLinkedPrompt } from "@zerostudio/shared/promptLinks";
+import {
+  PROMPT_LINK_MAX_PROMPT_LENGTH,
+  sanitizeLinkedPrompt,
+} from "@zerostudio/shared/promptLinks";
 import { parseWorkflowRunHref } from "@zerostudio/shared/workflowRunLinks";
 import {
   parseComposerContextHref,
@@ -140,7 +143,10 @@ import {
   renderCodexInlineDirectivesAsMarkdown,
   splitCodexArtifactTemplateMarkdown,
 } from "@zerostudio/shared/codexMarkdownDirectives";
-import { CHAT_LIST_ANCHOR_OFFSET, resolveChatListAnchoredEndSpace } from "@zerostudio/shared/chatList";
+import {
+  CHAT_LIST_ANCHOR_OFFSET,
+  resolveChatListAnchoredEndSpace,
+} from "@zerostudio/shared/chatList";
 import { imageMimeType } from "@zerostudio/shared/image";
 import { videoMimeType } from "@zerostudio/shared/video";
 import { SymbolView, type AppSymbolName } from "../../components/ui/AppSymbol";

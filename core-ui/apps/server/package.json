@@ -2,6 +2,11 @@
   "name": "zero",
   "version": "0.1.16",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pingdotgg/t3code",
+    "directory": "apps/server"
+  },
   "bin": {
     "zero": "./dist/bin.mjs"
   },
@@ -86,6 +91,9 @@
     "@effect/vitest": "catalog:",
     "@handy-computer/models": "0.2.3",
     "@opencode-ai/sdk": "^1.3.15",
+    "@types/node": "catalog:",
+    "@types/proper-lockfile": "^4.1.4",
+    "@types/yauzl": "^3.4.0",
     "@zerostudio/audio-cpp": "workspace:*",
     "@zerostudio/contracts": "workspace:*",
     "@zerostudio/provider-testing": "workspace:*",
@@ -97,9 +105,6 @@
     "@zerostudio/ssh": "workspace:*",
     "@zerostudio/tailscale": "workspace:*",
     "@zerostudio/web": "workspace:*",
-    "@types/node": "catalog:",
-    "@types/proper-lockfile": "^4.1.4",
-    "@types/yauzl": "^3.4.0",
     "effect-acp": "workspace:*",
     "effect-codex-app-server": "workspace:*",
     "graphql": "16.14.1",

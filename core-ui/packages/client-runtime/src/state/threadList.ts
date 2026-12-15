@@ -1,5 +1,9 @@
 import { ProjectId, type EnvironmentId, type ThreadId } from "@zerostudio/contracts";
-import { foldSearchQuery, rankSearchItems, scoreThreadSearch } from "@zerostudio/shared/paletteSearch";
+import {
+  foldSearchQuery,
+  rankSearchItems,
+  scoreThreadSearch,
+} from "@zerostudio/shared/paletteSearch";
 
 import { scopeThreadRef, scopedThreadKey } from "../environment/scoped.ts";
 import { threadKey as threadEntityKey } from "./entities.ts";

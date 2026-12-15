@@ -8,7 +8,12 @@ import {
   threadGroups,
   threadGroupPullRequestCount,
 } from "./threadGroups.ts";
-import type { EnvironmentId, ProjectId, ScopedProjectRef, ThreadGroup } from "@zerostudio/contracts";
+import type {
+  EnvironmentId,
+  ProjectId,
+  ScopedProjectRef,
+  ThreadGroup,
+} from "@zerostudio/contracts";
 import { isListedThreadLineage, isProviderNativeSubagentThread } from "@zerostudio/contracts";
 import type { SnoozePresetSetting } from "@zerostudio/contracts/settings";
 import { foldSearchQuery } from "@zerostudio/shared/paletteSearch";

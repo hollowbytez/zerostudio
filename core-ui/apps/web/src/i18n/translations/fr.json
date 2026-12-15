@@ -7422,14 +7422,14 @@
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "zero"
     },
     ". Si",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "zero"
     },
     " est introuvable après l’installation, ajoutez à votre PATH le dossier indiqué par l’installateur."
   ],
@@ -13417,7 +13417,7 @@
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "zero"
     },
     "."
   ],
@@ -13426,7 +13426,7 @@
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "zero"
     },
     " depuis n’importe quel terminal. Ajoute une ligne à",
     " ",

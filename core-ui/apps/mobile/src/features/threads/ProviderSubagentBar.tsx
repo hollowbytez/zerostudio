@@ -2,7 +2,11 @@ import {
   formatProviderSubagentStatus,
   type ProviderSubagentStatus,
 } from "@zerostudio/client-runtime/state/thread-execution";
-import { isOrchestrationV2WorkActive, type EnvironmentId, type ThreadId } from "@zerostudio/contracts";
+import {
+  isOrchestrationV2WorkActive,
+  type EnvironmentId,
+  type ThreadId,
+} from "@zerostudio/contracts";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { View } from "react-native";

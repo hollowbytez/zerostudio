@@ -1,4 +1,7 @@
-import type { PullRequestReviewGuideExcerpt, PullRequestReviewGuideStop } from "@zerostudio/contracts";
+import type {
+  PullRequestReviewGuideExcerpt,
+  PullRequestReviewGuideStop,
+} from "@zerostudio/contracts";
 import type { ReviewGuideGenerationResult } from "@zerostudio/provider-core/server/textGeneration";
 import { unquoteGitPatchPath } from "@zerostudio/shared/gitPatchPath";
 

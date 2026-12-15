@@ -355,7 +355,9 @@ describe("CodexAdapter native protocol logging", () => {
             payload: {
               id: requestId,
               method: "thread/start",
-              params: { config: { "shell_environment_policy.set.ZEROSTUDIO_THREAD_ID": appThreadId } },
+              params: {
+                config: { "shell_environment_policy.set.ZEROSTUDIO_THREAD_ID": appThreadId },
+              },
             },
           });
           yield* protocolLogger({

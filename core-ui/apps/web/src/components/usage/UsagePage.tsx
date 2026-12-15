@@ -59,7 +59,10 @@ import {
   formatUsd,
   makeWindow,
 } from "@zerostudio/shared/usageFormat";
-import { formatUsageContractMismatch, usageSourceMessages } from "@zerostudio/shared/usageFormatCopy";
+import {
+  formatUsageContractMismatch,
+  usageSourceMessages,
+} from "@zerostudio/shared/usageFormatCopy";
 import { Button, InlineButton } from "../ui/button";
 import { ProjectPinButton } from "../ProjectPinButton";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";

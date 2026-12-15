@@ -108,10 +108,14 @@ describe("newTaskListEnvironmentId", () => {
 
 describe("resolveEnvironmentProjectMatch", () => {
   it("follows the same repository onto the target machine", () => {
-    const selected = makeProject("zerostudio", "mac", { repositoryKey: "github.com/zerostudio/zerostudio" });
+    const selected = makeProject("zerostudio", "mac", {
+      repositoryKey: "github.com/zerostudio/zerostudio",
+    });
     const target = [
       makeProject("other", "server", { repositoryKey: "github.com/zerostudio/other" }),
-      makeProject("zerostudio-clone", "server", { repositoryKey: "github.com/zerostudio/zerostudio" }),
+      makeProject("zerostudio-clone", "server", {
+        repositoryKey: "github.com/zerostudio/zerostudio",
+      }),
     ];
     expect(resolveEnvironmentProjectMatch(target, selected)).toBe(target[1]);
     expect(isSameRepository(target[1]!, selected)).toBe(true);

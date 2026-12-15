@@ -1,4 +1,7 @@
-import { type OrchestrationV2UserInputQuestion, TrimmedNonEmptyString } from "@zerostudio/contracts";
+import {
+  type OrchestrationV2UserInputQuestion,
+  TrimmedNonEmptyString,
+} from "@zerostudio/contracts";
 import type { AcpAdapterFlavor } from "@zerostudio/provider-acp/server/adapter";
 import * as Schema from "effect/Schema";
 

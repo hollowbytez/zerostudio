@@ -37,7 +37,9 @@ export type PreviewTunnelSweep = Resource<
   PreviewTunnelSweepAttributes
 >;
 
-export const PreviewTunnelSweep = Resource<PreviewTunnelSweep>("ZeroStudioRelay.PreviewTunnelSweep");
+export const PreviewTunnelSweep = Resource<PreviewTunnelSweep>(
+  "ZeroStudioRelay.PreviewTunnelSweep",
+);
 
 const API = "https://api.cloudflare.com/client/v4";
 const PAGE_SIZE = 100;

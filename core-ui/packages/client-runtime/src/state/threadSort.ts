@@ -1,5 +1,8 @@
 import type { ProjectId } from "@zerostudio/contracts";
-import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@zerostudio/contracts/settings";
+import type {
+  SidebarProjectSortOrder,
+  SidebarThreadSortOrder,
+} from "@zerostudio/contracts/settings";
 import {
   generateSpreadPinOrderKeys,
   LEADING_ORDER_TIER,

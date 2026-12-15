@@ -28,7 +28,10 @@ import {
   selectProjectGroupingSettings,
   type ProjectGroupingSettings,
 } from "@zerostudio/client-runtime/state/project-grouping";
-import { resolveNewThreadEnvMode, resolveProjectSettings } from "@zerostudio/shared/projectSettings";
+import {
+  resolveNewThreadEnvMode,
+  resolveProjectSettings,
+} from "@zerostudio/shared/projectSettings";
 import {
   readProjects,
   readThreadShell,

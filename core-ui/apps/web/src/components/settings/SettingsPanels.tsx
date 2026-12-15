@@ -2768,7 +2768,7 @@ export function AboutSettingsPanel() {
         />
         <SettingsRow
           title={gt`ZeonEncryption / privacy-core`}
-          description={gt`Argon2id vault, Triple-Hybrid Post-Quantum ZEONP transport, PHANTOM-VEIL chaff shaping, Haystack-32, and MODE_B3 2PC with SPDZ MACs. Licensed MIT OR Apache-2.0. Experimental cryptography — see LEGAL.md.`}
+          description={gt`Argon2id vault, Triple-Hybrid Post-Quantum ZEONP transport, PHANTOM-VEIL chaff shaping, Haystack-32, and MODE_B3 2PC with SPDZ MACs. Licensed MIT OR Apache-2.0. Experimental cryptography (see LEGAL.md).`}
         />
       </SettingsSection>
     </SettingsPageContainer>

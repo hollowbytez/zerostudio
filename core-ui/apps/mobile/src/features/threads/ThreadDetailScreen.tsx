@@ -92,7 +92,10 @@ import {
   type ProviderSubagentStatus,
 } from "@zerostudio/client-runtime/state/thread-execution";
 import { formatModelSlugName, resolveSelectableModel } from "@zerostudio/shared/model";
-import { AuthOrchestrationOperateScope, isProviderNativeSubagentThread } from "@zerostudio/contracts";
+import {
+  AuthOrchestrationOperateScope,
+  isProviderNativeSubagentThread,
+} from "@zerostudio/contracts";
 import type { QueuedRunEdit } from "../../state/queued-run-edit";
 import type { FollowUpBehavior } from "../../lib/followUpBehavior";
 import type { ActiveTurnComposerAction } from "@zerostudio/client-runtime/state/composer-dispatch";

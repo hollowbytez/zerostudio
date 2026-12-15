@@ -17,7 +17,9 @@ effectIt.effect("hydrates PATH when the desktop handoff is absent", () =>
     Effect.sync(() =>
       vi
         .spyOn(NodeChildProcess, "execFileSync")
-        .mockReturnValue("__ZEROSTUDIO_ENV_PATH_START__\n/opt/tools/bin\n__ZEROSTUDIO_ENV_PATH_END__\n"),
+        .mockReturnValue(
+          "__ZEROSTUDIO_ENV_PATH_START__\n/opt/tools/bin\n__ZEROSTUDIO_ENV_PATH_END__\n",
+        ),
     ),
     (probe) =>
       Effect.gen(function* () {

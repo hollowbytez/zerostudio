@@ -162,7 +162,10 @@ const clientApps = {
     name: "nitro",
     directory: "apps/mobile-nitro",
     packageName: "@zerostudio/mobile-nitro",
-    bundleId: { ios: "com.hollowbytez.zerostudio.nitrotrial.dev", android: "com.hollowbytez.zerostudio.nitrotrial" },
+    bundleId: {
+      ios: "com.hollowbytez.zerostudio.nitrotrial.dev",
+      android: "com.hollowbytez.zerostudio.nitrotrial",
+    },
     artifactNames: { ios: "ReactNitro.app", android: "app-debug.apk" },
     variant: "nitro-development",
     install: "vp run mobile:install --app nitro",

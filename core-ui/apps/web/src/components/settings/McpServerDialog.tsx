@@ -324,8 +324,8 @@ function McpServerForm({
                   </T>
                 ) : (
                   <T>
-                    ZeroStudio registers a client itself when the server signs in with OAuth and allows
-                    it.
+                    ZeroStudio registers a client itself when the server signs in with OAuth and
+                    allows it.
                   </T>
                 )}
               </p>

@@ -153,7 +153,10 @@ function WorkLogIcon(props: {
   const colorClassName = props.highlighted ? "accent-foreground" : props.colorClassName;
   if (props.icon === "zerostudio") {
     return (
-      <ZeroStudioWordmark height={10} {...(colorClassName ? { colorClassName } : { color: props.color })} />
+      <ZeroStudioWordmark
+        height={10}
+        {...(colorClassName ? { colorClassName } : { color: props.color })}
+      />
     );
   }
   if (props.icon === "computer") {

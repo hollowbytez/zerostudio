@@ -20,7 +20,11 @@ import {
   usageLimitDisplayPercent,
   resetCountdown,
 } from "@zerostudio/shared/usageLimits";
-import { formatDuration, limitsNotice, resetCreditChoices } from "@zerostudio/shared/usageLimitsCopy";
+import {
+  formatDuration,
+  limitsNotice,
+  resetCreditChoices,
+} from "@zerostudio/shared/usageLimitsCopy";
 import { msg, T, useGT, useMessages, Var } from "gt-react-native";
 import { type ReactNode, use, useContext, useRef, useState } from "react";
 import { Atom } from "effect/reactivity";

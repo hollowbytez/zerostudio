@@ -86,14 +86,14 @@ describe("parseAppLink", () => {
       threadId: "thread-1",
       path: "src/app main.ts",
     });
-    expect(parseAppLink("https://app.zerostudio.local/threads/env-1/thread-1/browser?tabId=tab-2")).toEqual(
-      {
-        kind: "thread-browser",
-        environmentId: "env-1",
-        threadId: "thread-1",
-        tabId: "tab-2",
-      },
-    );
+    expect(
+      parseAppLink("https://app.zerostudio.local/threads/env-1/thread-1/browser?tabId=tab-2"),
+    ).toEqual({
+      kind: "thread-browser",
+      environmentId: "env-1",
+      threadId: "thread-1",
+      tabId: "tab-2",
+    });
     expect(parseAppLink("t3nitro://threads/env-1/thread-1/git")).toEqual({
       kind: "thread-git",
       environmentId: "env-1",
@@ -175,7 +175,9 @@ describe("parseAppLink", () => {
   });
 
   it("ignores parameters in a URL fragment", () => {
-    expect(parseAppLink("https://app.zerostudio.local/new#prompt=foo")).toEqual({ kind: "new-chat" });
+    expect(parseAppLink("https://app.zerostudio.local/new#prompt=foo")).toEqual({
+      kind: "new-chat",
+    });
     expect(parseAppLink("t3nitro://connections/new#pairingUrl=https://evil.example/pair")).toEqual({
       kind: "settings",
       screen: { name: "AddEnvironment" },
@@ -191,7 +193,9 @@ describe("parseAppLink", () => {
 
   it("ignores unknown hosts, launcher URLs, and invalid paths", () => {
     expect(parseAppLink("https://example.com/threads/env/thread")).toBeNull();
-    expect(parseAppLink("zerostudio://expo-development-client/?url=http://localhost:8081")).toBeNull();
+    expect(
+      parseAppLink("zerostudio://expo-development-client/?url=http://localhost:8081"),
+    ).toBeNull();
     expect(parseAppLink("t3nitro://unknown/env/run")).toBeNull();
     expect(parseAppLink("t3nitro://workflows/env")).toBeNull();
     expect(parseAppLink("t3nitro://pull-requests/env/proj/repo/abc")).toBeNull();

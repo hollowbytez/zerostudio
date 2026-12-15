@@ -803,7 +803,10 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
           { path: plain, git: null, threadCount: 1 },
           {
             path: repo,
-            git: { remoteKey: "github.com/pingdotgg/zerostudio", repository: "pingdotgg/zerostudio" },
+            git: {
+              remoteKey: "github.com/pingdotgg/zerostudio",
+              repository: "pingdotgg/zerostudio",
+            },
             threadCount: 2,
           },
         ]);

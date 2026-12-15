@@ -1,4 +1,9 @@
-import { CALM_HOST_PRESSURE, EnvironmentId, type HostPressure, ThreadId } from "@zerostudio/contracts";
+import {
+  CALM_HOST_PRESSURE,
+  EnvironmentId,
+  type HostPressure,
+  ThreadId,
+} from "@zerostudio/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 

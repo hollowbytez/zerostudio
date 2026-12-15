@@ -1,5 +1,8 @@
 import { useSyncExternalStore } from "react";
-import { type OrchestrationMessageContext, ReviewCommentContextRecord } from "@zerostudio/contracts";
+import {
+  type OrchestrationMessageContext,
+  ReviewCommentContextRecord,
+} from "@zerostudio/contracts";
 import * as Schema from "effect/Schema";
 import { upgradeLegacyContextMessage } from "@zerostudio/shared/composerContextLegacy";
 import {

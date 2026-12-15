@@ -5,7 +5,11 @@ import {
   isRepositoryRootProject,
 } from "@zerostudio/client-runtime/state/project-grouping";
 import type { EnvironmentProject } from "@zerostudio/client-runtime/state/shell";
-import { repositoryGroupingKeyOf, type EnvironmentId, type ServerConfig } from "@zerostudio/contracts";
+import {
+  repositoryGroupingKeyOf,
+  type EnvironmentId,
+  type ServerConfig,
+} from "@zerostudio/contracts";
 import { fileBasename, foldLatinDiacritics } from "@zerostudio/shared/path";
 
 import { scopedProjectKey } from "../../lib/scopedEntities";

@@ -316,7 +316,7 @@ describe("providerThreadUsageByRun", () => {
             turn("t2a", "attempt-2", usage(40_000, 2)),
             turn("t2b", "attempt-2", usage(45_000, 3)),
             turn("other", "attempt-2", usage(1_000, 4), ProviderThreadId.make("other")),
-            turn("t3", "attempt-3", usage(46_000, 5)),
+            turn("zero", "attempt-3", usage(46_000, 5)),
           ],
           turnItems: [],
         },

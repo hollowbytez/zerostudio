@@ -1,4 +1,8 @@
-import { elevenLabsIcon, openRouterIcon, xaiIcon } from "@zerostudio/client-runtime/provider-clients";
+import {
+  elevenLabsIcon,
+  openRouterIcon,
+  xaiIcon,
+} from "@zerostudio/client-runtime/provider-clients";
 import {
   CLOUD_SPEECH_LABELS,
   ProviderDriverKind,

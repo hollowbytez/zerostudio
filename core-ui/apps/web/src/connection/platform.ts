@@ -22,7 +22,10 @@ import {
 } from "@zerostudio/client-runtime/connection";
 import { bootstrapRemoteBearerSession } from "@zerostudio/client-runtime/authorization";
 import { fetchRemoteEnvironmentDescriptor } from "@zerostudio/client-runtime/environment";
-import { managedRelayAccountChanges, managedRelaySessionAtom } from "@zerostudio/client-runtime/relay";
+import {
+  managedRelayAccountChanges,
+  managedRelaySessionAtom,
+} from "@zerostudio/client-runtime/relay";
 import { clearIssueCommentDraftsEnvironment } from "@zerostudio/client-runtime/state/issues";
 import {
   AuthStandardClientScopes,

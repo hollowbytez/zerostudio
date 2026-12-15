@@ -7142,7 +7142,13 @@
     ["host"],
     ", open Settings > Sharing & access and approve this device."
   ],
-  "f3e316ff9ac84c8f": ["Or run `zero auth connect-device approve ", ["code"], "` on ", ["host"], "."],
+  "f3e316ff9ac84c8f": [
+    "Or run `zero auth connect-device approve ",
+    ["code"],
+    "` on ",
+    ["host"],
+    "."
+  ],
   "2cdb53a074eaf3e2": ["Update ZeroStudio on ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Turn on automatic date and time on this device and on ",

@@ -75,7 +75,9 @@ const TelemetryEnvConfig = Config.all({
     Config.withDefault("https://ingest.zerostudio.local"),
   ),
   enabled: Config.Boolean("ZEROSTUDIO_TELEMETRY_ENABLED").pipe(Config.option),
-  flushBatchSize: Config.Number("ZEROSTUDIO_TELEMETRY_FLUSH_BATCH_SIZE").pipe(Config.withDefault(20)),
+  flushBatchSize: Config.Number("ZEROSTUDIO_TELEMETRY_FLUSH_BATCH_SIZE").pipe(
+    Config.withDefault(20),
+  ),
   maxBufferedEvents: Config.Number("ZEROSTUDIO_TELEMETRY_MAX_BUFFERED_EVENTS").pipe(
     Config.withDefault(1_000),
   ),
@@ -129,7 +131,7 @@ export class AnalyticsService extends Context.Service<
       observedBy: "server" | "client",
     ) => Effect.Effect<void>;
   }
->()("t3/telemetry/AnalyticsService") {}
+>()("zero/telemetry/AnalyticsService") {}
 
 function serverOsFromNodePlatform(platform: string): ClientOs {
   switch (platform) {

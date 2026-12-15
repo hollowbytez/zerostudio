@@ -1,4 +1,7 @@
-import { filePreviewResponseSize, readFilePreviewSize } from "@zerostudio/client-runtime/file-preview";
+import {
+  filePreviewResponseSize,
+  readFilePreviewSize,
+} from "@zerostudio/client-runtime/file-preview";
 import { FilePasswordPrompt } from "./FilePasswordPrompt";
 import { errorDisplayMessage, Marked } from "@zerostudio/client-runtime/errors";
 import { formatAttachmentSize } from "@zerostudio/client-runtime/state/attachments";

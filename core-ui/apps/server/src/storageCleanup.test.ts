@@ -1253,7 +1253,7 @@ it.live.each([
       setTaskFolders(taskFolders);
       setThreads([
         shell({
-          branch: detachedReview ? "t3/review-task" : "task",
+          branch: detachedReview ? "zero/review-task" : "task",
           worktreePath: projectCheckout,
           status: "completed",
           createdAt: at(-3 * DAY_MS),
@@ -1894,7 +1894,7 @@ describe("subagent worktree ownership", () => {
         });
         fixture.setThreads([
           shell({
-            branch: "t3/review-pr-branch",
+            branch: "zero/review-pr-branch",
             worktreePath: worktree,
             status: "completed",
             settledAt: at(-DAY_MS),
@@ -2028,7 +2028,7 @@ describe("subagent worktree ownership", () => {
           scenario === "null-branch"
             ? null
             : scenario === "stale-branch"
-              ? "t3/15a6e5ae"
+              ? "zero/15a6e5ae"
               : "feature",
         worktreePath: fixture.worktree,
         lineage: {
@@ -2154,7 +2154,7 @@ describe("subagent worktree ownership", () => {
               change === "null-branch"
                 ? null
                 : change === "stale-branch"
-                  ? "t3/15a6e5ae"
+                  ? "zero/15a6e5ae"
                   : child.branch,
             settledAt: change === "settled" ? at(-20 * DAY_MS) : child.settledAt,
             updatedAt: change === "settled" || change === "resettled" ? at(0) : child.updatedAt,

@@ -89,7 +89,10 @@ import { useAtomValue } from "@effect/atom-react";
 import type { RunStopPresentation } from "@zerostudio/client-runtime/state/thread-execution";
 import { Atom } from "effect/reactivity";
 import { environmentThreadDetails } from "../../state/threads";
-import { type SideThreadOpenIntent, sideThreadKindOf } from "@zerostudio/client-runtime/side-thread";
+import {
+  type SideThreadOpenIntent,
+  sideThreadKindOf,
+} from "@zerostudio/client-runtime/side-thread";
 import { openSideThread, resolveThreadOpenRoute } from "../../lib/sideChatPane";
 import type { useLocalDispatchState } from "./useLocalDispatchState";
 const RELATED_THREAD_SHELL_WAIT_MS = 1_000;

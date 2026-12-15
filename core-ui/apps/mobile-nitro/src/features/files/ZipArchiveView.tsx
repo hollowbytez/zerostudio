@@ -1,4 +1,7 @@
-import { filePreviewResponseSize, readFilePreviewSize } from "@zerostudio/client-runtime/file-preview";
+import {
+  filePreviewResponseSize,
+  readFilePreviewSize,
+} from "@zerostudio/client-runtime/file-preview";
 import { formatAttachmentSize } from "@zerostudio/client-runtime/state/attachments";
 import {
   ARCHIVE_ENTRY_MAX_BYTES,

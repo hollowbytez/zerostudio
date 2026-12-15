@@ -99,7 +99,8 @@ describe("DesktopPreReadyPlatform", () => {
       desktopName = name;
     });
     writeFileSyncMock.mockImplementation((path: string, contents: string | Buffer) => {
-      if (path === "/xdg/applications/com.hollowbytez.zerostudio.desktop") desktopEntry = String(contents);
+      if (path === "/xdg/applications/com.hollowbytez.zerostudio.desktop")
+        desktopEntry = String(contents);
       if (path === "/xdg/com.hollowbytez.zerostudio/open-url") handler = String(contents);
       if (path === iconPath) iconInstalled = Buffer.compare(Buffer.from(contents), iconBytes) === 0;
     });
@@ -125,7 +126,10 @@ describe("DesktopPreReadyPlatform", () => {
         );
         const identity = yield* Effect.promise(() => portalIdentity);
         assert.equal(identity.desktopName, "com.hollowbytez.zerostudio.desktop");
-        assert.include(identity.desktopEntry ?? "", "Exec=/xdg/com.hollowbytez.zerostudio/open-url %U");
+        assert.include(
+          identity.desktopEntry ?? "",
+          "Exec=/xdg/com.hollowbytez.zerostudio/open-url %U",
+        );
         assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
         assert.include(identity.desktopEntry ?? "", "Name=ZeroStudio (Beta)");
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/zerostudio;");

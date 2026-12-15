@@ -1,5 +1,9 @@
 import { mediaFileReference, mediaUrlReference } from "@zerostudio/client-runtime/media-reference";
-import type { AssetResource, EnvironmentId, SOURCE_CONTROL_MEDIA_ASSET } from "@zerostudio/contracts";
+import type {
+  AssetResource,
+  EnvironmentId,
+  SOURCE_CONTROL_MEDIA_ASSET,
+} from "@zerostudio/contracts";
 import { isWindowsAbsolutePath } from "@zerostudio/shared/path";
 import { msg, useGT, useMessages } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";

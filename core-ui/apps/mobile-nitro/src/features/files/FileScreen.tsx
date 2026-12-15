@@ -1,5 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import { ProjectReadFileError, type AssetResource, type ScopedThreadRef } from "@zerostudio/contracts";
+import {
+  ProjectReadFileError,
+  type AssetResource,
+  type ScopedThreadRef,
+} from "@zerostudio/contracts";
 import { filePreviewDelimiter, parseDelimitedPreview } from "@zerostudio/shared/delimitedPreview";
 import { filePreviewKind, isWorkspaceImagePreviewPath } from "@zerostudio/shared/filePreview";
 import { fileBasename, isAbsolutePath, resolveWorkspaceFilePath } from "@zerostudio/shared/path";

@@ -58,7 +58,11 @@ test(
         );
         yield* fs.chmod(shell, 0o755);
         const client = yield* connect;
-        yield* client["terminal.open"]({ ...terminal, cwd, env: { ZEROSTUDIO_TERMINAL_SHELL: shell } });
+        yield* client["terminal.open"]({
+          ...terminal,
+          cwd,
+          env: { ZEROSTUDIO_TERMINAL_SHELL: shell },
+        });
       }).pipe(Effect.scoped),
     );
 

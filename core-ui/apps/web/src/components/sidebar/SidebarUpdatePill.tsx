@@ -219,7 +219,11 @@ function ManualUpdateNotice({
 }) {
   const gt = useGT();
   const messages = useMessages();
-  const [dismissed, dismiss] = useLocalStorage("zerostudio:dismissed-manual-update", "", Schema.String);
+  const [dismissed, dismiss] = useLocalStorage(
+    "zerostudio:dismissed-manual-update",
+    "",
+    Schema.String,
+  );
   if (dismissed === version) return null;
   const title = gt`Update ${{ version }} available`;
   return (

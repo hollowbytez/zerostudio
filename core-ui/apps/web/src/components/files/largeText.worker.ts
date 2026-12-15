@@ -1,5 +1,8 @@
 import { filePreviewResponseSize } from "@zerostudio/client-runtime/file-preview";
-import { createCsvPreviewDetector, parseDelimitedPreview } from "@zerostudio/shared/delimitedPreview";
+import {
+  createCsvPreviewDetector,
+  parseDelimitedPreview,
+} from "@zerostudio/shared/delimitedPreview";
 import {
   createLegacyTextEncodingDetector,
   type LegacyTextEncoding,

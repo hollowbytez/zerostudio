@@ -4,7 +4,8 @@ import type { Messages } from "./en";
 export const pl: Messages = {
   layout: {
     defaultTitle: "ZeroStudio",
-    defaultDescription: "ZeroStudio. Open source'owa płaszczyzna sterowania dla agentów kodujących.",
+    defaultDescription:
+      "ZeroStudio. Open source'owa płaszczyzna sterowania dla agentów kodujących.",
     socialImageAlt:
       "ZeroStudio: open source'owa płaszczyzna sterowania dla agentów kodujących, z Claude Code, Codex, OpenCode, Grok Build, Muse Code i Antigravity.",
     homeLabel: "Strona główna ZeroStudio",

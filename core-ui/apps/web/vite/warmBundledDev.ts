@@ -111,9 +111,12 @@ export function warmBundledDevPlugin(): Plugin {
             );
           },
           (error: unknown) => {
-            server.config.logger.warn(`[zerostudio] startup chunk warmup failed: ${String(error)}`, {
-              timestamp: true,
-            });
+            server.config.logger.warn(
+              `[zerostudio] startup chunk warmup failed: ${String(error)}`,
+              {
+                timestamp: true,
+              },
+            );
           },
         );
       });

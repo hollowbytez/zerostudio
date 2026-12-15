@@ -31,7 +31,9 @@ export interface EarlyLinuxElectronOptions {
 }
 
 export const resolveLinuxDesktopEntryName = (isDevelopment: boolean): string =>
-  isDevelopment ? "com.hollowbytez.zerostudio.Development.desktop" : "com.hollowbytez.zerostudio.desktop";
+  isDevelopment
+    ? "com.hollowbytez.zerostudio.Development.desktop"
+    : "com.hollowbytez.zerostudio.desktop";
 
 const trimNonEmpty = (value: string | undefined): string | null => {
   const trimmed = value?.trim();

@@ -14,7 +14,9 @@ import { contextBridge, ipcRenderer, webFrame, webUtils } from "electron";
 import * as IpcChannels from "./ipc/channels.ts";
 import { mergeLegacyLocalStorage } from "./legacyLocalStorageMerge.ts";
 
-declare const __ZEROSTUDIO_BUILD_CONNECT_CONFIG__: NonNullable<DesktopBridge["connectConfig"]> | null;
+declare const __ZEROSTUDIO_BUILD_CONNECT_CONFIG__: NonNullable<
+  DesktopBridge["connectConfig"]
+> | null;
 
 const SNAP_SHOT_EVENT_TYPES = new Set([
   "requested",

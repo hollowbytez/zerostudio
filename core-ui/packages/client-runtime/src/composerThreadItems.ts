@@ -5,7 +5,11 @@ import {
   type ScopedThreadRef,
   type ThreadId,
 } from "@zerostudio/contracts";
-import { foldSearchQuery, rankSearchItems, scoreThreadSearch } from "@zerostudio/shared/paletteSearch";
+import {
+  foldSearchQuery,
+  rankSearchItems,
+  scoreThreadSearch,
+} from "@zerostudio/shared/paletteSearch";
 import { fileBasename } from "@zerostudio/shared/path";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./state/models.ts";

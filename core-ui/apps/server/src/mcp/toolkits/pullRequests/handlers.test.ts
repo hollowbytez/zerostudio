@@ -537,8 +537,18 @@ describe("pull request toolkit handlers", () => {
       });
       expect(result).toEqual({
         unlinked: [
-          { host: "github.com", repository: "zerostudio/zerostudio", state: "merged", numbers: [1] },
-          { host: "github.com", repository: "zerostudio/zerostudio", state: "closed", numbers: [3] },
+          {
+            host: "github.com",
+            repository: "zerostudio/zerostudio",
+            state: "merged",
+            numbers: [1],
+          },
+          {
+            host: "github.com",
+            repository: "zerostudio/zerostudio",
+            state: "closed",
+            numbers: [3],
+          },
         ],
         unlinkedCount: 2,
         remaining: 2,
@@ -942,7 +952,8 @@ describe("source control tools", () => {
                 entries: [],
                 errors: [],
                 truncated: input.cursors === undefined,
-                nextCursors: input.cursors === undefined ? { "zerostudio/zerostudio": "page-2" } : {},
+                nextCursors:
+                  input.cursors === undefined ? { "zerostudio/zerostudio": "page-2" } : {},
               }),
             ),
         },

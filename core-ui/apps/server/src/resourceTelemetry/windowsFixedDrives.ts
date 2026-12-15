@@ -29,7 +29,7 @@ const decodeWorkerResult = Schema.decodeUnknownOption(
 
 /** Lazily resolves the `koffi` module path on first use; returns null if unavailable. */
 export const NativeModulePath = Context.Reference<string | null>(
-  "t3/resourceTelemetry/windowsFixedDrives/NativeModulePath",
+  "zero/resourceTelemetry/windowsFixedDrives/NativeModulePath",
   {
     defaultValue: () => {
       try {
@@ -49,7 +49,7 @@ const defaultWorkerGate: NativeWorkerGateState = { inFlight: false };
 
 /** Tracks whether a native fixed-drive worker is still active until its `exit` event. */
 export const NativeWorkerGate = Context.Reference<NativeWorkerGateState>(
-  "t3/resourceTelemetry/windowsFixedDrives/NativeWorkerGate",
+  "zero/resourceTelemetry/windowsFixedDrives/NativeWorkerGate",
   {
     defaultValue: () => defaultWorkerGate,
   },

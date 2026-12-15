@@ -15,7 +15,10 @@ import { T, useGT, useMessages, Var, plural, part, select } from "gt-react-nativ
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { Chip } from "../../components/ui/Chip";
 import { pullRequestTabOffset } from "./pullRequestTabScroll";
-import { guideFocusedRows, type GuideDiffFocus } from "@zerostudio/client-runtime/review-guide-tour";
+import {
+  guideFocusedRows,
+  type GuideDiffFocus,
+} from "@zerostudio/client-runtime/review-guide-tour";
 import { PullRequestGuideContent } from "./guide/PullRequestGuideScreen";
 import { useReviewGuidesEnabled } from "./guide/useReviewGuide";
 import {

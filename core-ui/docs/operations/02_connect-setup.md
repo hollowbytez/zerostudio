@@ -38,8 +38,8 @@ Enable Clerk's Native API, add `zerostudio-dev://app/` and `zerostudio://app/` t
 
 In Clerk **Native applications > Allowlist for mobile SSO redirect**, allow each variant's callback:
 
-| Variant     | Callback                                      |
-| ----------- | --------------------------------------------- |
+| Variant     | Callback                                              |
+| ----------- | ----------------------------------------------------- |
 | Development | `clerk://com.hollowbytez.zerostudio.dev.callback`     |
 | Preview     | `clerk://com.hollowbytez.zerostudio.preview.callback` |
 | Production  | `clerk://com.hollowbytez.zerostudio.callback`         |

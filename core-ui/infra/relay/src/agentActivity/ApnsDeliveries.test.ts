@@ -1118,7 +1118,9 @@ describe("signed APNs registration metadata", () => {
               push_token: "unchanged-token",
               activity_push_token: "unchanged-token",
               bundle_id:
-                changed === "bundle" ? "com.hollowbytez.zerostudio.preview" : "com.hollowbytez.zerostudio.dev",
+                changed === "bundle"
+                  ? "com.hollowbytez.zerostudio.preview"
+                  : "com.hollowbytez.zerostudio.dev",
               aps_environment: changed === "environment" ? "production" : "sandbox",
             },
           ],

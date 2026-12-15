@@ -2,7 +2,11 @@ import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import { type ChatAttachment, type ModelSelection, TextGenerationError } from "@zerostudio/contracts";
+import {
+  type ChatAttachment,
+  type ModelSelection,
+  TextGenerationError,
+} from "@zerostudio/contracts";
 import { formatGeneratedBranchName, sanitizeFeatureBranchName } from "@zerostudio/shared/git";
 import { extractJsonObject } from "@zerostudio/shared/schemaJson";
 
