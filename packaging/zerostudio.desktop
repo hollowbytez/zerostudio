@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ZeroStudio
+GenericName=AI Coding Workspace
+Comment=Unofficial independent fork built on the MIT-licensed T3 Code source
+Exec=zerostudio
+Icon=zerostudio
+Terminal=false
+Categories=Development;Utility;
+StartupWMClass=com.hollowbytez.zerostudio

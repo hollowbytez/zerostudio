@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2026 ZeonEncryption contributors
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# cargo-deny policy for zeon-crypto and its dependency tree.
+# Run from this directory: cargo deny check
+#
+# Policy: permissive licenses only, allow-list based. Any license not
+# listed under [licenses] allow is denied, which excludes GPL, LGPL,
+# AGPL, MPL, EPL, and source-available licenses. A crate whose license
+# expression offers a choice is taken under an allowed branch; those
+# cases are called out in THIRD_PARTY_LICENSES.md at the repository
+# root. Vulnerability and unsound advisories always fail the check in
+# cargo-deny 0.22; yanked crate versions are denied explicitly below.
+
+[advisories]
+yanked = "deny"
+unmaintained = "workspace"
+
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "CC0-1.0",
+]
+confidence-threshold = 0.8
+# BSD-2-Clause and Zlib are permitted for future dependencies. They are
+# not used by the current tree, so keep the unused-allowed diagnostic
+# at warn level rather than failing on a policy list that is ahead of
+# the dependency graph.
+unused-allowed-license = "warn"
+# One scoped exception. target-lexicon 0.13.6 (a build-time transitive
+# dependency of pyo3-build-config) is licensed only under
+# "Apache-2.0 WITH LLVM-exception", which is outside the allow list
+# above. The LLVM exception only adds a patent-litigation clarification
+# to Apache-2.0; it is not copyleft. The exception is scoped to this
+# crate so the variant is not allowed anywhere else. All other
+# multi-licensed crates in the tree (r-efi, blake3, constant_time_eq,
+# memchr, fiat-crypto, wasip2, wit-bindgen) are taken under their MIT,
+# Apache-2.0, or CC0-1.0 branches, and unicode-ident under Unicode-3.0
+# in addition to MIT/Apache-2.0.
+exceptions = [
+    { crate = "target-lexicon", allow = ["Apache-2.0 WITH LLVM-exception"] },
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "warn"
+highlight = "all"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

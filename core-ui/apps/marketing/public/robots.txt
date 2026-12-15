@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zerostudio.local/sitemap.xml
+Sitemap: https://zerostudio.local/docs/sitemap.xml

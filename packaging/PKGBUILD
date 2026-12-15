@@ -1,0 +1,27 @@
+pkgname=zerostudio
+pkgver=0.1.16
+pkgrel=1
+pkgdesc="ZeroStudio - unofficial independent coding-agent workspace (local build)"
+arch=('x86_64')
+url="https://github.com/pingdotgg/t3code"
+license=('MIT' 'Apache-2.0')
+depends=('nodejs' 'python')
+options=('!strip' 'emptydirs')
+source=()
+sha256sums=()
+_DATA="${startdir}/stage"
+
+package() {
+  install -dm755 "${pkgdir}/usr/share/${pkgname}"
+  cp -a "${_DATA}/." "${pkgdir}/usr/share/${pkgname}/"
+  install -dm755 "${pkgdir}/usr/bin"
+  ln -sf "/usr/share/${pkgname}/zerostudio" "${pkgdir}/usr/bin/${pkgname}"
+  ln -sf "/usr/share/${pkgname}/zero" "${pkgdir}/usr/bin/zero"
+  install -dm755 "${pkgdir}/usr/share/applications"
+  install -Dm644 "${_DATA}/zerostudio.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
+  install -dm755 "${pkgdir}/usr/share/icons/hicolor/512x512/apps"
+  install -Dm644 "${_DATA}/icon-512x512.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${pkgname}.png"
+  install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}"
+  install -Dm644 "${_DATA}/LICENSE-MIT" "${pkgdir}/usr/share/licenses/${pkgname}/MIT"
+  install -Dm644 "${_DATA}/LICENSE-APACHE" "${pkgdir}/usr/share/licenses/${pkgname}/Apache-2.0"
+}

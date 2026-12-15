@@ -1,0 +1,15 @@
+{
+  "name": "@zerostudio/secret-provider-definitions",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./registry": {
+      "types": "./src/registry.ts",
+      "import": "./src/registry.ts"
+    }
+  },
+  "dependencies": {
+    "@zerostudio/secret-provider-core": "workspace:*",
+    "@zerostudio/secret-provider-onepassword": "workspace:*"
+  }
+}

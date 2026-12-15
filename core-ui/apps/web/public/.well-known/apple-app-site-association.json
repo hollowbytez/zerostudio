@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "ARK85ZXQ4Z.com.hollowbytez.zerostudio",
+          "ARK85ZXQ4Z.com.hollowbytez.zerostudio.preview",
+          "ARK85ZXQ4Z.com.hollowbytez.zerostudio.dev"
+        ],
+        "components": [{ "/": "/threads/*" }]
+      }
+    ]
+  }
+}

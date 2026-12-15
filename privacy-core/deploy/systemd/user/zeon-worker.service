@@ -1,0 +1,27 @@
+[Unit]
+Description=Zeon RAM-only loopback GPU worker
+After=default.target
+Wants=zeon-pq-tunnel.service
+
+[Service]
+Type=simple
+EnvironmentFile=-%h/.config/zeon/worker.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONHISTFILE=/dev/null
+Environment=HISTFILE=/dev/null
+Environment=PYTHONINSPECT=0
+Environment=ZEON_CLIENT_PORT=17431
+ExecStartPre=/bin/mkdir -p /dev/shm/zeon-worker
+ExecStart=/bin/bash %h/Documents/ZeonEncryption/deploy/launch-worker-shm.sh --mode A --host 127.0.0.1 --port 17431 --worker-config %h/.config/zeon/worker-config.json --vault-file %h/.config/zeon/worker.vault --vault-password-file %h/.config/zeon/worker-password.bin --job-context-file %h/.config/zeon/job.json --weight-manifest %h/.config/zeon/weights.json --weight-root %h/.config/zeon
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=read-only
+LockPersonality=true
+RestrictRealtime=true
+LimitCORE=0
+UMask=0077
+
+[Install]
+WantedBy=default.target

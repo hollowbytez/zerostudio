@@ -1,0 +1,12 @@
+[package]
+name = "harness-bridge"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "ZeroStudio bridge between UI thread events and harness2 self-learning skills"
+
+[dependencies]
+serde_json = "1"
+
+[dev-dependencies]
+serde_json = "1"
